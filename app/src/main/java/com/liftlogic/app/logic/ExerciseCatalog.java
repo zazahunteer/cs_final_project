@@ -6,11 +6,6 @@ import com.liftlogic.app.model.WeightExercise;
 
 import java.util.ArrayList;
 
-/**
- * The list of all exercises that the app knows.
- * For every muscle the most important exercises are first.
- *
- */
 public class ExerciseCatalog {
 
     public static final String CHEST = "Chest";
@@ -66,7 +61,6 @@ public class ExerciseCatalog {
         return exercises;
     }
 
-    /** Returns the exercise with this id, or null if there is no such exercise. */
     public Exercise findById(String id) {
         for (Exercise exercise : exercises) {
             if (exercise.getId().equals(id)) {
@@ -74,6 +68,14 @@ public class ExerciseCatalog {
             }
         }
         return null;
+    }
+
+    public String findName(String id) {
+        Exercise exercise = findById(id);
+        if (exercise == null) {
+            return id;
+        }
+        return exercise.getName();
     }
 
     public ArrayList<Exercise> findByMuscle(String muscle) {
