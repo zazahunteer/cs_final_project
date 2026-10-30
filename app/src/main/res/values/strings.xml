@@ -15,4 +15,24 @@
     <!-- Main screen -->
     <string name="hello">Hello, %1$s</string>
     <string name="logout">Log out</string>
+    <string name="your_plan">Your plan. Tap a day to train.</string>
+    <string name="no_plan">No plan yet. Check the internet or open Settings.</string>
+    <string name="settings">Settings</string>
+
+    <!-- Setup screen -->
+    <string name="setup_title">Your training</string>
+    <string name="goal">Goal</string>
+    <string name="goal_strength">Strength</string>
+    <string name="goal_muscle">Muscle</string>
+    <string name="goal_fitness">General fitness</string>
+    <string name="training_days">Training days</string>
+    <string name="sunday">Sunday</string>
+    <string name="monday">Monday</string>
+    <string name="tuesday">Tuesday</string>
+    <string name="wednesday">Wednesday</string>
+    <string name="thursday">Thursday</string>
+    <string name="friday">Friday</string>
+    <string name="saturday">Saturday</string>
+    <string name="save_plan">Save and build the plan</string>
+    <string name="choose_a_day">Please choose at least one day</string>
 </resources>
