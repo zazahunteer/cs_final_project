@@ -15,18 +15,24 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.liftlogic.app.R;
+import com.liftlogic.app.adapter.DayPlanAdapter;
 import com.liftlogic.app.databinding.ActivityMainBinding;
+import com.liftlogic.app.model.DayPlan;
 import com.liftlogic.app.model.UserProfile;
 
+import java.util.ArrayList;
+
 /**
- * The main screen: says hello to the user and lets the user log out.
+ * The main screen: the plan of the user and buttons to all the other screens.
  *
  */
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
-    private DatabaseReference profileRef;
-    private ValueEventListener profileListener;
+    private DatabaseReference userRef;
+    private ValueEventListener userListener;
+    private ArrayList<DayPlan> plan;
+    private DayPlanAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,10 +40,57 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
-        profileRef = FirebaseDatabase.getInstance().getReference("users").child(uid).child("profile");
-        readProfile();
+        plan = new ArrayList<>();
+        adapter = new DayPlanAdapter(this, plan);
+        binding.lvPlan.setAdapter(adapter);
+        binding.lvPlan.setEmptyView(binding.tvEmpty);
 
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        userRef = FirebaseDatabase.getInstance().getReference("users").child(uid);
+        readUser();
+        setButtons();
+    }
+
+    private void readUser() {
+        userListener = new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                showProfile(snapshot.child("profile").getValue(UserProfile.class));
+                showPlan(snapshot.child("plan"));
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Toast.makeText(MainActivity.this, error.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        };
+        userRef.addValueEventListener(userListener);
+    }
+
+    private void showProfile(UserProfile profile) {
+        // The profile is null when nothing is saved in the database yet.
+        if (profile == null || profile.getTrainingDays().isEmpty()) {
+            startActivity(new Intent(this, SetupActivity.class));
+            return;
+        }
+        binding.tvHello.setText(getString(R.string.hello, profile.getName()));
+    }
+
+    private void showPlan(DataSnapshot planSnapshot) {
+        plan.clear();
+        for (DataSnapshot child : planSnapshot.getChildren()) {
+            plan.add(child.getValue(DayPlan.class));
+        }
+        adapter.notifyDataSetChanged();
+    }
+
+    private void setButtons() {
+        binding.btnSettings.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(MainActivity.this, SetupActivity.class));
+            }
+        });
         binding.btnLogout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -46,28 +99,9 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    private void readProfile() {
-        profileListener = new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                UserProfile profile = snapshot.getValue(UserProfile.class);
-                // The profile is null when nothing is saved in the database yet.
-                if (profile != null) {
-                    binding.tvHello.setText(getString(R.string.hello, profile.getName()));
-                }
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(MainActivity.this, error.getMessage(), Toast.LENGTH_SHORT).show();
-            }
-        };
-        profileRef.addValueEventListener(profileListener);
-    }
-
     private void logout() {
         // Stop listening first: after signOut the database does not let us read.
-        profileRef.removeEventListener(profileListener);
+        userRef.removeEventListener(userListener);
         FirebaseAuth.getInstance().signOut();
         startActivity(new Intent(this, LoginActivity.class));
         finish();
@@ -76,6 +110,6 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        profileRef.removeEventListener(profileListener);
+        userRef.removeEventListener(userListener);
     }
 }
