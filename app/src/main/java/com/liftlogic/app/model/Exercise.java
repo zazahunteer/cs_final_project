@@ -1,11 +1,5 @@
 package com.liftlogic.app.model;
 
-/**
- * One exercise from the catalog. It is abstract: every real exercise is
- * a WeightExercise or a BodyweightExercise.
- * Exercises are not saved in Firebase, only their id is saved.
- *
- */
 public abstract class Exercise {
 
     private String id;
@@ -18,11 +12,25 @@ public abstract class Exercise {
         setMuscle(muscle);
     }
 
-    /** True when the exercise is done with a barbell, dumbbells or a machine. */
     public abstract boolean isWeighted();
 
-    /** Checks if this weight can be saved for this exercise. */
     public abstract boolean isValidWeight(double weight);
+
+    public SetEntry makeSet(String weightText, String repsText) {
+        if (weightText.isEmpty() || repsText.isEmpty()) {
+            return null;
+        }
+        try {
+            double weight = Double.parseDouble(weightText);
+            int reps = Integer.parseInt(repsText);
+            if (isValidWeight(weight) && SetEntry.isValidReps(reps)) {
+                return new SetEntry(id, weight, reps);
+            }
+            return null;
+        } catch (NumberFormatException error) {
+            return null;
+        }
+    }
 
     public String getId() {
         return id;

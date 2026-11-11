@@ -1,12 +1,8 @@
 package com.liftlogic.app.logic;
 
-/**
- * Our own event: "the user made a new record".
- * RecordTracker calls it, and the screen decides what to show.
- *
- */
+import com.liftlogic.app.model.SetEntry;
+
 public interface RecordListener {
 
-    /** The result is kilograms, or reps in a bodyweight exercise. */
-    void onNewRecord(String exerciseId, double result);
+    void onNewRecord(SetEntry set);
 }
