@@ -35,4 +35,24 @@
     <string name="saturday">Saturday</string>
     <string name="save_plan">Save and build the plan</string>
     <string name="choose_a_day">Please choose at least one day</string>
+
+    <!-- Workout screen -->
+    <string name="exercises">Exercises. Tap one to choose it.</string>
+    <string name="target">Target: %1$s</string>
+    <string name="target_first_time">Target: %1$d reps, pick the weight</string>
+    <string name="weight_kg">Weight, kg</string>
+    <string name="reps">Reps</string>
+    <string name="save_set">Save set</string>
+    <string name="wrong_set">Check the numbers. Weight: more than 0, up to 500 kg. Reps: 1 to 100.</string>
+    <string name="rest_timer">The rest timer starts after a set</string>
+    <string name="rest_left">Rest: %1$d seconds</string>
+    <string name="rest_over">Rest is over, next set!</string>
+    <string name="new_record">New record! %1$s: %2$s</string>
+    <string name="finish_workout">Finish workout</string>
+    <string name="no_sets">Save at least one set first</string>
+    <string name="workout_saved">Workout saved</string>
+    <string name="leave_title">Leave the workout?</string>
+    <string name="leave_message">The sets of this workout will be lost.</string>
+    <string name="leave">Leave</string>
+    <string name="stay">Stay</string>
 </resources>
