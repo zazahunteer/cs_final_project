@@ -3,6 +3,7 @@ package com.liftlogic.app.ui;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -48,6 +49,7 @@ public class MainActivity extends AppCompatActivity {
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
         userRef = FirebaseDatabase.getInstance().getReference("users").child(uid);
         readUser();
+        setPlanClick();
         setButtons();
     }
 
@@ -82,6 +84,17 @@ public class MainActivity extends AppCompatActivity {
             plan.add(child.getValue(DayPlan.class));
         }
         adapter.notifyDataSetChanged();
+    }
+
+    private void setPlanClick() {
+        binding.lvPlan.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                Intent intent = new Intent(MainActivity.this, WorkoutActivity.class);
+                intent.putExtra(WorkoutActivity.EXTRA_DAY, position);
+                startActivity(intent);
+            }
+        });
     }
 
     private void setButtons() {
