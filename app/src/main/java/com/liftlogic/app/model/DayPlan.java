@@ -2,16 +2,11 @@ package com.liftlogic.app.model;
 
 import java.util.ArrayList;
 
-/**
- * One training day of the plan: a title and a list of exercises.
- *
- */
 public class DayPlan {
 
     private String title;
     private ArrayList<PlannedExercise> exercises = new ArrayList<>();
 
-    /** Firebase needs an empty constructor. */
     public DayPlan() {
     }
 
@@ -44,6 +39,6 @@ public class DayPlan {
 
     @Override
     public String toString() {
-        return title + " (" + exercises.size() + " exercises)";
+        return title + ", exercises: " + exercises.size();
     }
 }

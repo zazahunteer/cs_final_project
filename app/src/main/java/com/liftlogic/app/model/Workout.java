@@ -92,6 +92,6 @@ public class Workout {
 
     @Override
     public String toString() {
-        return title + " (" + sets.size() + " sets)";
+        return title + ", sets: " + sets.size();
     }
 }
