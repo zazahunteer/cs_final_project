@@ -55,4 +55,15 @@
     <string name="leave_message">The sets of this workout will be lost.</string>
     <string name="leave">Leave</string>
     <string name="stay">Stay</string>
+
+    <!-- History and workout details -->
+    <string name="history">History</string>
+    <string name="history_help">Tap to open. Long press to delete.</string>
+    <string name="no_workouts">No workouts yet</string>
+    <string name="delete_title">Delete this workout?</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="choose_set">Tap a set to correct it</string>
+    <string name="save_changes">Save</string>
+    <string name="set_changed">The set is changed</string>
 </resources>
