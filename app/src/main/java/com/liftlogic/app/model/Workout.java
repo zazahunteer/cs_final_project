@@ -2,11 +2,6 @@ package com.liftlogic.app.model;
 
 import java.util.ArrayList;
 
-/**
- * One finished workout: a title, a date and the sets that were done.
- * The key is the name of the workout in Firebase, made by push().
- *
- */
 public class Workout {
 
     private String key;
@@ -14,7 +9,6 @@ public class Workout {
     private long date;
     private ArrayList<SetEntry> sets = new ArrayList<>();
 
-    /** Firebase needs an empty constructor. */
     public Workout() {
     }
 
@@ -25,7 +19,6 @@ public class Workout {
         setSets(sets);
     }
 
-    /** Returns only the sets of one exercise. */
     public ArrayList<SetEntry> findSets(String exerciseId) {
         ArrayList<SetEntry> result = new ArrayList<>();
         for (SetEntry set : sets) {
@@ -36,7 +29,6 @@ public class Workout {
         return result;
     }
 
-    /** Returns the biggest weight of one exercise, or 0 if it was not done. */
     public double findBestWeight(String exerciseId) {
         double best = 0;
         for (SetEntry set : findSets(exerciseId)) {
@@ -47,11 +39,20 @@ public class Workout {
         return best;
     }
 
+    public int findBestReps(String exerciseId) {
+        int best = 0;
+        for (SetEntry set : findSets(exerciseId)) {
+            if (set.getReps() > best) {
+                best = set.getReps();
+            }
+        }
+        return best;
+    }
+
     public String getKey() {
         return key;
     }
 
-    /** The key is null until Firebase gives one, so null is allowed here. */
     public void setKey(String key) {
         this.key = key;
     }
@@ -71,7 +72,6 @@ public class Workout {
         return date;
     }
 
-    /** The date is saved as milliseconds, like System.currentTimeMillis(). */
     public void setDate(long date) {
         if (date < 0) {
             date = 0;
