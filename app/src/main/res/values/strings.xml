@@ -66,4 +66,11 @@
     <string name="choose_set">Tap a set to correct it</string>
     <string name="save_changes">Save</string>
     <string name="set_changed">The set is changed</string>
+
+    <!-- Progress -->
+    <string name="progress">Progress</string>
+    <string name="choose_exercise">Tap an exercise to see its chart</string>
+    <string name="best_weight">%1$s: best weight in kg</string>
+    <string name="best_reps">%1$s: best reps</string>
+    <string name="no_results">No results yet</string>
 </resources>
