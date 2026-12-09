@@ -73,4 +73,13 @@
     <string name="best_weight">%1$s: best weight in kg</string>
     <string name="best_reps">%1$s: best reps</string>
     <string name="no_results">No results yet</string>
+
+    <!-- Reminders -->
+    <string name="reminders">Training reminders</string>
+    <string name="reminder_time">Reminder time on training days (24 hours)</string>
+    <string name="hour">Hour, 0-23</string>
+    <string name="minute">Minute, 0-59</string>
+    <string name="wrong_time">Check the time. Hour: 0 to 23. Minute: 0 to 59.</string>
+    <string name="reminder_title">Training day</string>
+    <string name="reminder_text">Your workout is waiting for you.</string>
 </resources>
