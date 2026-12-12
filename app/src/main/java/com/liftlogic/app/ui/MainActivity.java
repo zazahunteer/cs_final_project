@@ -18,6 +18,7 @@ import com.google.firebase.database.ValueEventListener;
 import com.liftlogic.app.R;
 import com.liftlogic.app.adapter.DayPlanAdapter;
 import com.liftlogic.app.databinding.ActivityMainBinding;
+import com.liftlogic.app.helper.ReminderScheduler;
 import com.liftlogic.app.model.DayPlan;
 import com.liftlogic.app.model.UserProfile;
 
@@ -76,6 +77,8 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         binding.tvHello.setText(getString(R.string.hello, profile.getName()));
+        // Android forgets alarms after a restart, so the alarm is set here again.
+        ReminderScheduler.saveDays(this, profile.getTrainingDays());
     }
 
     private void showPlan(DataSnapshot planSnapshot) {
@@ -127,6 +130,8 @@ public class MainActivity extends AppCompatActivity {
     private void logout() {
         // Stop listening first: after signOut the database does not let us read.
         userRef.removeEventListener(userListener);
+        // An empty list of days turns the reminders off.
+        ReminderScheduler.saveDays(this, new ArrayList<>());
         FirebaseAuth.getInstance().signOut();
         startActivity(new Intent(this, LoginActivity.class));
         finish();
