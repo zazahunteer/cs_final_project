@@ -37,14 +37,19 @@ android {
 }
 
 dependencies {
-    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.9.24"))
     // Screens
     implementation("androidx.appcompat:appcompat:1.7.1")
 
-    // Firebase: login and database. The BoM sets the versions of both.
-    implementation(platform("com.google.firebase:firebase-bom:34.0.0"))
+    // Firebase: login, database and AI. The BoM sets their versions.
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-database")
+    implementation("com.google.firebase:firebase-ai")
+    implementation("com.google.firebase:firebase-appcheck-debug")
+
+    // Only for AiCoach: the Java version of Firebase AI needs these two
+    implementation("com.google.guava:guava:31.0.1-android")
+    implementation("org.reactivestreams:reactive-streams:1.0.4")
 
     // Tests of the logic, they run on the computer
     testImplementation("junit:junit:4.13.2")
