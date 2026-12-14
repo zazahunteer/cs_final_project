@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">LiftLogic</string>
 
-    <!-- Login and registration -->
     <string name="name">Name</string>
     <string name="email">Email</string>
     <string name="password">Password</string>
@@ -12,14 +11,12 @@
     <string name="fill_all_fields">Please fill in all the fields</string>
     <string name="password_too_short">The password must have 6 characters or more</string>
 
-    <!-- Main screen -->
     <string name="hello">Hello, %1$s</string>
     <string name="logout">Log out</string>
     <string name="your_plan">Your plan. Tap a day to train.</string>
     <string name="no_plan">No plan yet. Check the internet or open Settings.</string>
     <string name="settings">Settings</string>
 
-    <!-- Setup screen -->
     <string name="setup_title">Your training</string>
     <string name="goal">Goal</string>
     <string name="goal_strength">Strength</string>
@@ -36,7 +33,6 @@
     <string name="save_plan">Save and build the plan</string>
     <string name="choose_a_day">Please choose at least one day</string>
 
-    <!-- Workout screen -->
     <string name="exercises">Exercises. Tap one to choose it.</string>
     <string name="target">Target: %1$s</string>
     <string name="target_first_time">Target: %1$d reps, pick the weight</string>
@@ -56,7 +52,6 @@
     <string name="leave">Leave</string>
     <string name="stay">Stay</string>
 
-    <!-- History and workout details -->
     <string name="history">History</string>
     <string name="history_help">Tap to open. Long press to delete.</string>
     <string name="no_workouts">No workouts yet</string>
@@ -67,14 +62,12 @@
     <string name="save_changes">Save</string>
     <string name="set_changed">The set is changed</string>
 
-    <!-- Progress -->
     <string name="progress">Progress</string>
     <string name="choose_exercise">Tap an exercise to see its chart</string>
     <string name="best_weight">%1$s: best weight in kg</string>
     <string name="best_reps">%1$s: best reps</string>
     <string name="no_results">No results yet</string>
 
-    <!-- Reminders -->
     <string name="reminders">Training reminders</string>
     <string name="reminder_time">Reminder time on training days (24 hours)</string>
     <string name="hour">Hour, 0-23</string>
@@ -82,4 +75,12 @@
     <string name="wrong_time">Check the time. Hour: 0 to 23. Minute: 0 to 59.</string>
     <string name="reminder_title">Training day</string>
     <string name="reminder_text">Your workout is waiting for you.</string>
+
+    <string name="coach">AI coach</string>
+    <string name="coach_help">Your question and your last 3 workouts are sent to Google Gemini. The AI can be wrong.</string>
+    <string name="question">Your question</string>
+    <string name="ask">Ask</string>
+    <string name="write_question">Please write a question</string>
+    <string name="coach_thinks">The coach is thinking…</string>
+    <string name="coach_error">The coach cannot answer now. Check the internet and try again.\n\n%1$s</string>
 </resources>
