@@ -30,11 +30,11 @@ import java.util.ArrayList;
 public class AiCoach {
 
     /** If Google closes this model, write a new name here. */
-    private static final String MODEL_NAME = "gemini-4-hydrogen";
+    private static final String MODEL_NAME = "gemini-3.5-flash-lite";
     private static final int WORKOUTS_IN_SUMMARY = 3;
     private static final String RULES = "You are a friendly gym coach. "
             + "Answer in the language of the question, in 5 short sentences or less. "
-            + "Use plain text without Markdown. For pain or injury, send the user to a doctor.";
+            + "Use plain text without Markdown. Write about a doctor only if the question is about pain or injury.";
 
     private Context context;
     private GenerativeModelFutures model;
