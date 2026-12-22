@@ -1,26 +1,72 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <style name="Theme.LiftLogic" parent="Theme.AppCompat.NoActionBar">
-        <item name="colorPrimary">@color/accent</item>
-        <item name="colorAccent">@color/accent</item>
-        <item name="android:windowBackground">@color/background</item>
-        <item name="android:statusBarColor">@color/background</item>
-        <item name="android:navigationBarColor">@color/background</item>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- The dark theme of the whole app. It gives every component its default style,
+         so a screen says what it shows and not how it looks. -->
+    <style name="Theme.LiftLogic" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Colors -->
+        <item name="colorPrimary">@color/volt</item>
+        <item name="colorOnPrimary">@color/on_volt</item>
+        <item name="colorPrimaryContainer">@color/selected_surface</item>
+        <item name="colorOnPrimaryContainer">@color/text</item>
+        <item name="colorSecondaryContainer">@color/surface_high</item>
+        <item name="colorOnSecondaryContainer">@color/text</item>
+        <item name="colorError">@color/danger</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="colorOnBackground">@color/text</item>
+        <item name="colorSurface">@color/bg</item>
+        <item name="colorOnSurface">@color/text</item>
+        <item name="colorSurfaceVariant">@color/surface_high</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_higher</item>
+        <item name="colorOutline">@color/outline_strong</item>
+        <item name="colorOutlineVariant">@color/outline</item>
+        <item name="colorControlNormal">@color/text_secondary</item>
+        <item name="colorControlHighlight">@color/ripple</item>
+        <item name="colorControlActivated">@color/volt</item>
+
+        <!-- The background is drawn by the window, so it also continues
+             behind the status bar and the navigation bar. -->
+        <item name="android:windowBackground">@drawable/bg_canvas</item>
+        <item name="android:statusBarColor">@color/transparent</item>
+        <item name="android:navigationBarColor">@color/transparent</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/bg</item>
+
+        <!-- Text -->
+        <item name="android:textViewStyle">@style/TextViewDefault</item>
+        <item name="textAppearanceBodyLarge">@style/Text.Body</item>
+        <item name="textAppearanceBodyMedium">@style/Text.Body</item>
+        <item name="textAppearanceBodySmall">@style/Text.Caption</item>
+        <item name="textAppearanceLabelLarge">@style/Text.Button</item>
         <item name="android:textColorPrimary">@color/text</item>
         <item name="android:textColorSecondary">@color/text_secondary</item>
-        <item name="android:textColorHint">@color/text_secondary</item>
-        <item name="buttonStyle">@style/LiftButton</item>
-        <item name="buttonBarPositiveButtonStyle">@style/LiftDialogButton</item>
-        <item name="buttonBarNegativeButtonStyle">@style/LiftDialogButton</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+
+        <!-- Corners -->
+        <item name="shapeAppearanceCornerSmall">@style/Shape.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/Shape.Button</item>
+        <item name="shapeAppearanceCornerLarge">@style/Shape.Large</item>
+
+        <!-- The default style of every component -->
+        <item name="materialButtonStyle">@style/Button.Primary</item>
+        <item name="borderlessButtonStyle">@style/Button.Ghost</item>
+        <item name="textInputStyle">@style/Input</item>
+        <item name="editTextStyle">@style/EditText</item>
+        <item name="chipStyle">@style/Chip</item>
+        <item name="chipGroupStyle">@style/ChipGroup</item>
+        <item name="toolbarStyle">@style/Toolbar</item>
+        <item name="materialCardViewStyle">@style/Card</item>
+        <item name="materialAlertDialogTheme">@style/Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/SheetTheme</item>
+        <item name="circularProgressIndicatorStyle">@style/Progress.Circular</item>
+        <item name="linearProgressIndicatorStyle">@style/Progress.Linear</item>
     </style>
 
-    <style name="LiftButton" parent="Widget.AppCompat.Button">
-        <item name="backgroundTint">@color/accent</item>
-        <item name="android:textColor">@color/text_on_accent</item>
-        <item name="android:textAllCaps">false</item>
-    </style>
-
-    <style name="LiftDialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
-        <item name="android:textColor">@color/accent</item>
+    <!-- The same theme with one flat color behind forms and long lists -->
+    <style name="Theme.LiftLogic.Flat">
+        <item name="android:windowBackground">@color/canvas_flat</item>
     </style>
 </resources>

@@ -23,13 +23,13 @@
     <string name="goal_muscle">Muscle</string>
     <string name="goal_fitness">General fitness</string>
     <string name="training_days">Training days</string>
-    <string name="sunday">Sunday</string>
-    <string name="monday">Monday</string>
-    <string name="tuesday">Tuesday</string>
-    <string name="wednesday">Wednesday</string>
-    <string name="thursday">Thursday</string>
-    <string name="friday">Friday</string>
-    <string name="saturday">Saturday</string>
+    <string name="sunday">Sun</string>
+    <string name="monday">Mon</string>
+    <string name="tuesday">Tue</string>
+    <string name="wednesday">Wed</string>
+    <string name="thursday">Thu</string>
+    <string name="friday">Fri</string>
+    <string name="saturday">Sat</string>
     <string name="save_plan">Save and build the plan</string>
     <string name="choose_a_day">Please choose at least one day</string>
 
@@ -83,4 +83,120 @@
     <string name="write_question">Please write a question</string>
     <string name="coach_thinks">The coach is thinking…</string>
     <string name="coach_error">The coach cannot answer now. Check the internet and try again.\n\n%1$s</string>
+
+    <!-- Bars and common words -->
+    <string name="back">Back</string>
+    <string name="design_only">Not available in this version</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_plan">Plan</string>
+    <string name="tab_progress">Progress</string>
+    <string name="tab_group">Group</string>
+    <string name="tab_coach">Coach</string>
+    <string name="open_account">Open account</string>
+    <string name="save">Save</string>
+
+    <!-- Start screens -->
+    <string name="tagline">Train smarter. Every set counts.</string>
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to continue</string>
+    <string name="sign_in">Sign in</string>
+    <string name="register_subtitle">Your plan and workouts are saved to your account.</string>
+    <string name="password_helper">6 characters or more</string>
+    <string name="have_account">I already have an account</string>
+    <string name="field_empty">Fill in this field</string>
+
+    <!-- Setup -->
+    <string name="setup_intro">Your answers decide the days, exercises and reps of your plan. You can change them later.</string>
+    <string name="setup_goal">What do you train for?</string>
+    <string name="setup_days">Which days do you train?</string>
+
+    <!-- Today -->
+    <string name="up_next">Up next</string>
+    <string name="start_workout">Start workout</string>
+    <string name="other_day">Choose another day</string>
+    <string name="loading_plan">Loading your plan…</string>
+    <string name="loading_hint">If this takes long, check the internet.</string>
+    <string name="no_plan_title">No plan yet</string>
+    <string name="no_plan_text">Choose your goal and training days, and the app builds the plan.</string>
+    <string name="set_up_plan">Set up your plan</string>
+    <string name="nutrition">Nutrition</string>
+    <string name="log_food">Log food</string>
+    <string name="recovery">Recovery</string>
+    <string name="check_in">Check in</string>
+    <string name="this_week">This week</string>
+    <string name="calendar">Calendar</string>
+    <string name="day_info">%1$d exercises · %2$d sets</string>
+
+    <!-- Plan and library -->
+    <string name="plan_title">Training plan</string>
+    <string name="program">Program</string>
+    <string name="exercise_library">Exercise library</string>
+    <string name="strength_records">Strength records</string>
+    <string name="start_this_workout">Start this workout</string>
+    <string name="exercise_count">%1$d exercises</string>
+    <string name="with_weight">%1$s · Weights</string>
+    <string name="without_weight">%1$s · Bodyweight</string>
+
+    <!-- Group -->
+    <string name="group_title">Train better together</string>
+    <string name="group_text">Create a training group or join your friends with a code.</string>
+    <string name="create_group">Create group</string>
+    <string name="join_group">Join with a code</string>
+
+    <!-- Account -->
+    <string name="account">Account</string>
+    <string name="close">Close</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="workout_history">Workout history</string>
+    <string name="training">Training</string>
+    <string name="training_goal">Training goal</string>
+    <string name="days_a_week">Days a week</string>
+    <string name="preferences">Preferences</string>
+    <string name="units">Units</string>
+    <string name="kg">kg</string>
+    <string name="reminder">Reminder</string>
+    <string name="time_format">%1$02d:%2$02d</string>
+    <string name="sign_out">Sign out</string>
+
+    <!-- Workout -->
+    <string name="exercise_position">Exercise %1$d of %2$d</string>
+    <string name="sets_done">%1$d / %2$d sets</string>
+    <string name="technique">Technique</string>
+    <string name="replace">Replace</string>
+    <string name="log_set">Log set %1$d</string>
+    <string name="rest">Rest</string>
+    <string name="timer_format">%1$d:%2$02d</string>
+    <string name="zero">0</string>
+    <string name="less_weight">Less weight</string>
+    <string name="more_weight">More weight</string>
+    <string name="fewer_reps">Fewer reps</string>
+    <string name="more_reps">More reps</string>
+
+    <!-- History -->
+    <string name="history_empty_title">No workouts yet</string>
+    <string name="history_empty">Finished workouts appear here with every set you logged. If you have some, check the internet.</string>
+    <string name="workout_info">%1$s · %2$d sets</string>
+    <string name="details_help">Tap a set to correct it.</string>
+
+    <!-- Progress -->
+    <string name="progress_title">Training progress</string>
+    <string name="strength">Strength</string>
+    <string name="volume">Volume</string>
+    <string name="exercises_title">Exercises</string>
+    <string name="period_4w">4W</string>
+    <string name="period_12w">12W</string>
+    <string name="period_1y">1Y</string>
+    <string name="period_all">All</string>
+    <string name="value_kg">%1$s kg</string>
+    <string name="value_reps">%1$d reps</string>
+    <string name="best_weight_ever">Best weight of all workouts</string>
+    <string name="best_reps_ever">Most reps of all workouts</string>
+    <string name="no_value">–</string>
+
+    <!-- Coach -->
+    <string name="coach_title">AI coach</string>
+    <string name="coach_review">Review</string>
+    <string name="coach_chat">Chat</string>
+    <string name="coach_hint">Ask about your training</string>
+    <string name="send">Send</string>
 </resources>

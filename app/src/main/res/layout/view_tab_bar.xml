@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/tab_bar_height"
+    android:background="@drawable/bg_tab_bar"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:id="@+id/tabToday"
+        style="@style/TabItem">
+
+        <ImageView
+            style="@style/TabIcon"
+            android:src="@drawable/ic_today" />
+
+        <TextView
+            style="@style/TabLabel"
+            android:text="@string/tab_today" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tabPlan"
+        style="@style/TabItem">
+
+        <ImageView
+            style="@style/TabIcon"
+            android:src="@drawable/ic_plan" />
+
+        <TextView
+            style="@style/TabLabel"
+            android:text="@string/tab_plan" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tabProgress"
+        style="@style/TabItem">
+
+        <ImageView
+            style="@style/TabIcon"
+            android:src="@drawable/ic_progress" />
+
+        <TextView
+            style="@style/TabLabel"
+            android:text="@string/tab_progress" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tabGroup"
+        style="@style/TabItem">
+
+        <ImageView
+            style="@style/TabIcon"
+            android:src="@drawable/ic_group" />
+
+        <TextView
+            style="@style/TabLabel"
+            android:text="@string/tab_group" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tabCoach"
+        style="@style/TabItem">
+
+        <ImageView
+            style="@style/TabIcon"
+            android:src="@drawable/ic_chat" />
+
+        <TextView
+            style="@style/TabLabel"
+            android:text="@string/tab_coach" />
+    </LinearLayout>
+</LinearLayout>

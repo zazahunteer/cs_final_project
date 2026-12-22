@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- One spacing scale for the whole app (multiples of 4dp) -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">12dp</dimen>
+    <dimen name="space_l">16dp</dimen>
+    <dimen name="space_xl">24dp</dimen>
+    <dimen name="space_xxl">32dp</dimen>
+
+    <!-- Every main screen keeps the same side margin -->
+    <dimen name="screen_margin">16dp</dimen>
+    <dimen name="section_gap">28dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_padding_compact">14dp</dimen>
+
+    <!-- Corners: soft on cards, tighter on filters and selected controls -->
+    <dimen name="radius_l">20dp</dimen>
+    <dimen name="radius_m">16dp</dimen>
+    <dimen name="widget_radius">@dimen/radius_m</dimen>
+    <dimen name="radius_s">10dp</dimen>
+    <dimen name="radius_xs">8dp</dimen>
+    <dimen name="radius_bubble">18dp</dimen>
+
+    <!-- Touch sizes -->
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="button_height_small">48dp</dimen>
+    <dimen name="icon_button">48dp</dimen>
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="row_height">56dp</dimen>
+    <dimen name="row_height_large">60dp</dimen>
+    <dimen name="step_button">48dp</dimen>
+    <dimen name="number_field">80dp</dimen>
+    <dimen name="icon_size">22dp</dimen>
+    <dimen name="icon_size_small">18dp</dimen>
+
+    <!-- The floating navigation layer -->
+    <dimen name="tab_bar_height">64dp</dimen>
+    <dimen name="tab_bar_radius">22dp</dimen>
+    <dimen name="tab_bar_margin">10dp</dimen>
+    <dimen name="tab_pill_inset">5dp</dimen>
+    <dimen name="tab_pill_radius">17dp</dimen>
+    <dimen name="tab_blur_radius">24dp</dimen>
+
+    <!-- Free space under a list, so its last row is not hidden by the bar -->
+    <dimen name="tab_bar_space">96dp</dimen>
+
+    <!-- Pictures and charts -->
+    <dimen name="avatar">60dp</dimen>
+    <dimen name="avatar_small">36dp</dimen>
+    <!-- The account avatar in the header of the main tabs -->
+    <dimen name="header_avatar">34dp</dimen>
+    <dimen name="chart_height">200dp</dimen>
+    <dimen name="spark_width">64dp</dimen>
+    <dimen name="spark_height">24dp</dimen>
+    <dimen name="empty_icon">64dp</dimen>
+    <dimen name="header_height">64dp</dimen>
+    <!-- The title line is about 38dp tall, so this puts its centre on the centre of the 48dp Coach target -->
+    <dimen name="header_title_offset">5dp</dimen>
+
+    <!-- Type scale -->
+    <dimen name="text_display">36sp</dimen>
+    <dimen name="text_screen_title">30sp</dimen>
+    <!-- A workout or feature title; long names wrap -->
+    <dimen name="text_feature">24sp</dimen>
+    <dimen name="text_hero">48sp</dimen>
+    <dimen name="text_metric">28sp</dimen>
+    <dimen name="text_section">19sp</dimen>
+    <dimen name="text_card_title">17sp</dimen>
+    <dimen name="text_title">16sp</dimen>
+    <dimen name="text_body">15sp</dimen>
+    <dimen name="text_secondary">14sp</dimen>
+    <dimen name="text_caption">13sp</dimen>
+    <dimen name="text_overline">13sp</dimen>
+    <dimen name="text_nav">12sp</dimen>
+
+    <!-- android:textDirection: 0 is "inherit", so every text finds its own direction. Hebrew has 5, "locale". -->
+    <integer name="text_direction">0</integer>
+</resources>

@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Text. The weight comes from the font file, never from textStyle=bold -->
+    <style name="Text" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/geist_regular</item>
+        <item name="fontFamily">@font/geist_regular</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="TextViewDefault" parent="Widget.MaterialComponents.TextView">
+        <item name="android:textAppearance">@style/Text.Body</item>
+    </style>
+
+    <style name="Text.Display">
+        <item name="android:fontFamily">@font/geist_bold</item>
+        <item name="fontFamily">@font/geist_bold</item>
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:letterSpacing">-0.03</item>
+    </style>
+
+    <style name="Text.ScreenTitle">
+        <item name="android:fontFamily">@font/geist_bold</item>
+        <item name="fontFamily">@font/geist_bold</item>
+        <item name="android:textSize">@dimen/text_screen_title</item>
+        <item name="lineHeight">36sp</item>
+        <item name="android:letterSpacing">-0.015</item>
+    </style>
+
+    <style name="Text.Feature">
+        <item name="android:fontFamily">@font/geist_semibold</item>
+        <item name="fontFamily">@font/geist_semibold</item>
+        <item name="android:textSize">@dimen/text_feature</item>
+        <item name="lineHeight">30sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="Text.Hero">
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:fontFamily">@font/geist_bold</item>
+        <item name="fontFamily">@font/geist_bold</item>
+        <item name="android:textSize">@dimen/text_hero</item>
+        <item name="lineHeight">54sp</item>
+        <item name="android:letterSpacing">-0.03</item>
+    </style>
+
+    <style name="Text.Metric">
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:fontFamily">@font/geist_bold</item>
+        <item name="fontFamily">@font/geist_bold</item>
+        <item name="android:textSize">@dimen/text_metric</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Text.Section">
+        <item name="android:fontFamily">@font/geist_semibold</item>
+        <item name="fontFamily">@font/geist_semibold</item>
+        <item name="android:textSize">@dimen/text_section</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Text.CardTitle">
+        <item name="android:fontFamily">@font/geist_semibold</item>
+        <item name="fontFamily">@font/geist_semibold</item>
+        <item name="android:textSize">@dimen/text_card_title</item>
+        <item name="lineHeight">24sp</item>
+    </style>
+
+    <style name="Text.Title">
+        <item name="android:fontFamily">@font/geist_medium</item>
+        <item name="fontFamily">@font/geist_medium</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="lineHeight">22sp</item>
+    </style>
+
+    <style name="Text.Title.Num"><item name="android:fontFeatureSettings">tnum</item></style>
+
+    <style name="Text.Body">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="lineHeight">22sp</item>
+    </style>
+
+    <style name="Text.Secondary">
+        <item name="android:textSize">@dimen/text_secondary</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="lineHeight">20sp</item>
+    </style>
+
+    <style name="Text.Secondary.Num"><item name="android:fontFeatureSettings">tnum</item></style>
+
+    <style name="Text.Caption">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="lineHeight">16sp</item>
+    </style>
+
+    <style name="Text.Caption.Num"><item name="android:fontFeatureSettings">tnum</item></style>
+
+    <style name="Text.Overline">
+        <item name="android:fontFamily">@font/geist_semibold</item>
+        <item name="fontFamily">@font/geist_semibold</item>
+        <item name="android:textSize">@dimen/text_overline</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="Text.Overline.Accent">
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="Text.Button">
+        <item name="android:fontFamily">@font/geist_semibold</item>
+        <item name="fontFamily">@font/geist_semibold</item>
+        <item name="android:textSize">@dimen/text_body</item>
+    </style>
+
+    <style name="Text.Chip">
+        <item name="android:fontFamily">@font/geist_medium</item>
+        <item name="fontFamily">@font/geist_medium</item>
+        <item name="android:textSize">@dimen/text_secondary</item>
+    </style>
+
+    <style name="Text.Nav">
+        <item name="android:fontFamily">@font/geist_medium</item>
+        <item name="fontFamily">@font/geist_medium</item>
+        <item name="android:textSize">@dimen/text_nav</item>
+    </style>
+
+    <style name="Text.ToolbarTitle">
+        <item name="android:fontFamily">@font/geist_medium</item>
+        <item name="fontFamily">@font/geist_medium</item>
+        <item name="android:textSize">@dimen/text_section</item>
+    </style>
+
+    <style name="Text.Value">
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:fontFamily">@font/geist_medium</item>
+        <item name="fontFamily">@font/geist_medium</item>
+        <item name="android:textSize">@dimen/text_secondary</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="Text.ChartValue">
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:fontFamily">@font/geist_bold</item>
+        <item name="fontFamily">@font/geist_bold</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Shapes: how round the corners are -->
+    <style name="Shape.Button" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_m</item>
+    </style>
+
+    <style name="Shape.Small" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_s</item>
+    </style>
+
+    <style name="Shape.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_l</item>
+    </style>
+
+    <style name="Shape.Pill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="Shape.SheetTop" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">@dimen/radius_l</item>
+        <item name="cornerSizeTopRight">@dimen/radius_l</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <!-- Cards and rows -->
+    <style name="Card" parent="Widget.Material3.CardView.Filled">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/space_m</item>
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardCornerRadius">@dimen/radius_m</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="contentPadding">@dimen/card_padding</item>
+        <item name="rippleColor">@color/ripple</item>
+    </style>
+
+    <style name="Card.Hero">
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardCornerRadius">@dimen/radius_l</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="strokeColor">@color/outline</item>
+    </style>
+
+    <style name="Row">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/row_height_large</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/card_padding</item>
+        <item name="android:paddingEnd">@dimen/card_padding_compact</item>
+        <item name="android:paddingTop">@dimen/space_m</item>
+        <item name="android:paddingBottom">@dimen/space_m</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="Divider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginStart">@dimen/card_padding</item>
+        <item name="android:background">@color/outline</item>
+    </style>
+
+    <!-- Buttons -->
+    <style name="Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/space_xl</item>
+        <item name="android:paddingEnd">@dimen/space_xl</item>
+        <item name="android:textAppearance">@style/Text.Button</item>
+        <item name="android:textColor">@color/button_primary_text</item>
+        <item name="backgroundTint">@color/button_primary_bg</item>
+        <item name="iconTint">@color/button_primary_text</item>
+        <item name="iconSize">@dimen/icon_size</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">@dimen/space_s</item>
+        <item name="rippleColor">#33000000</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.Button</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="Button.Secondary" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/space_xl</item>
+        <item name="android:paddingEnd">@dimen/space_xl</item>
+        <item name="android:textAppearance">@style/Text.Button</item>
+        <item name="android:textColor">@color/button_secondary_text</item>
+        <item name="backgroundTint">@color/button_secondary_bg</item>
+        <item name="iconTint">@color/button_secondary_text</item>
+        <item name="iconSize">@dimen/icon_size</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">@dimen/space_s</item>
+        <item name="rippleColor">@color/ripple</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.Button</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textAppearance">@style/Text.Button</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="strokeColor">@color/outline_strong</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/ripple</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.Button</item>
+    </style>
+
+    <style name="Button.Ghost" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">@dimen/button_height_small</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/space_m</item>
+        <item name="android:paddingEnd">@dimen/space_m</item>
+        <item name="android:textAppearance">@style/Text.Button</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="iconTint">@color/text</item>
+        <item name="iconSize">@dimen/icon_size_small</item>
+        <item name="iconPadding">@dimen/space_xs</item>
+        <item name="rippleColor">@color/ripple</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.Small</item>
+    </style>
+
+    <style name="Button.Ghost.Muted">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="iconTint">@color/text_secondary</item>
+        <item name="rippleColor">@color/ripple</item>
+    </style>
+
+    <style name="Button.Ghost.Danger">
+        <item name="android:textColor">@color/danger</item>
+        <item name="iconTint">@color/danger</item>
+        <item name="rippleColor">@color/danger_soft</item>
+    </style>
+
+    <style name="Button.Icon" parent="Widget.Material3.Button.IconButton">
+        <item name="android:layout_width">@dimen/icon_button</item>
+        <item name="android:layout_height">@dimen/icon_button</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconSize">@dimen/icon_size</item>
+        <item name="iconTint">@color/text_secondary</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="rippleColor">@color/ripple</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.Pill</item>
+    </style>
+
+    <style name="Button.Icon.Accent">
+        <item name="backgroundTint">@color/button_primary_bg</item>
+        <item name="iconTint">@color/button_primary_text</item>
+        <item name="rippleColor">#33000000</item>
+    </style>
+
+    <style name="Button.Step" parent="Widget.Material3.Button.IconButton">
+        <item name="android:layout_width">@dimen/step_button</item>
+        <item name="android:layout_height">@dimen/step_button</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconTint">@color/text</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="backgroundTint">@color/surface_higher</item>
+        <item name="rippleColor">@color/ripple</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.Small</item>
+    </style>
+
+    <!-- Input fields -->
+    <style name="Input" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/space_m</item>
+        <item name="boxStrokeColor">@color/input_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxStrokeErrorColor">@color/danger</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="hintTextColor">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+        <item name="errorTextColor">@color/danger</item>
+        <item name="errorIconTint">@color/danger</item>
+        <item name="endIconTint">@color/text_muted</item>
+        <item name="startIconTint">@color/text_muted</item>
+        <item name="cursorColor">@color/text</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.LiftLogic.Input</item>
+    </style>
+
+    <style name="ThemeOverlay.LiftLogic.Input" parent="ThemeOverlay.Material3.TextInputEditText.OutlinedBox">
+        <item name="editTextStyle">@style/EditText</item>
+        <item name="colorControlActivated">@color/text</item>
+    </style>
+
+    <style name="EditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:textAppearance">@style/Text.Body</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+        <item name="android:paddingTop">18dp</item>
+        <item name="android:paddingBottom">18dp</item>
+    </style>
+
+    <style name="NumberField">
+        <item name="android:layout_width">@dimen/number_field</item>
+        <item name="android:layout_height">@dimen/touch_target</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_number_field</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:fontFamily">@font/geist_semibold</item>
+        <item name="android:textAppearance">@style/Text.Title</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+        <item name="android:importantForAutofill">no</item>
+    </style>
+
+    <!-- Chips -->
+    <style name="Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textAppearance">@style/Text.Chip</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="chipStartPadding">@dimen/space_m</item>
+        <item name="chipEndPadding">@dimen/space_m</item>
+        <item name="checkedIconVisible">true</item>
+        <item name="checkedIconTint">@color/text</item>
+        <item name="rippleColor">@color/ripple</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.Small</item>
+        <item name="ensureMinTouchTargetSize">true</item>
+    </style>
+
+    <style name="ChipGroup" parent="Widget.Material3.ChipGroup">
+        <item name="chipSpacingHorizontal">@dimen/space_s</item>
+        <item name="chipSpacingVertical">@dimen/space_xs</item>
+    </style>
+
+    <!-- Toolbar, dialogs, the bottom sheet, progress -->
+    <style name="Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/transparent</item>
+        <item name="titleTextAppearance">@style/Text.ToolbarTitle</item>
+        <item name="titleTextColor">@color/text</item>
+        <item name="navigationIconTint">@color/text</item>
+        <item name="android:minHeight">@dimen/header_height</item>
+        <item name="contentInsetStartWithNavigation">0dp</item>
+    </style>
+
+    <style name="Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/surface_high</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_high</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="alertDialogStyle">@style/DialogStyle</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/DialogTitle</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/DialogBody</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Button.Ghost</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Button.Ghost.Muted</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Button.Ghost.Muted</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="textColorAlertDialogListItem">@color/text</item>
+    </style>
+
+    <style name="DialogStyle" parent="MaterialAlertDialog.Material3">
+        <item name="shapeAppearanceOverlay">@style/Shape.Large</item>
+        <item name="backgroundTint">@color/surface_high</item>
+    </style>
+
+    <style name="DialogTitle" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textAppearance">@style/Text.CardTitle</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="DialogBody" parent="MaterialAlertDialog.Material3.Body.Text">
+        <item name="android:textAppearance">@style/Text.Body</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="SheetTheme" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Sheet</item>
+        <item name="enableEdgeToEdge">true</item>
+        <item name="android:navigationBarColor">@color/transparent</item>
+        <item name="android:statusBarColor">@color/transparent</item>
+    </style>
+
+    <style name="Sheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/surface_high</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.SheetTop</item>
+        <item name="paddingBottomSystemWindowInsets">true</item>
+        <item name="paddingTopSystemWindowInsets">true</item>
+    </style>
+
+    <style name="Progress.Circular" parent="Widget.Material3.CircularProgressIndicator">
+        <item name="indicatorColor">@color/text</item>
+        <item name="trackColor">@color/surface_high</item>
+        <item name="trackThickness">3dp</item>
+    </style>
+
+    <style name="Progress.Linear" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="indicatorColor">@color/text_secondary</item>
+        <item name="trackColor">@color/surface_higher</item>
+        <item name="trackCornerRadius">2dp</item>
+    </style>
+</resources>
