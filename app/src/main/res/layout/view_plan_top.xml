@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/space_xs">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_group"
+        android:clipToOutline="true"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/btnProgram"
+            style="@style/Row">
+
+            <ImageView
+                style="@style/RowIcon"
+                android:src="@drawable/ic_plan" />
+
+            <TextView
+                style="@style/RowTitle"
+                android:text="@string/program" />
+
+            <TextView
+                android:id="@+id/tvGoal"
+                style="@style/RowValue" />
+
+            <ImageView style="@style/RowArrow" />
+        </LinearLayout>
+
+        <View style="@style/Divider" />
+
+        <LinearLayout
+            android:id="@+id/btnRecords"
+            style="@style/Row">
+
+            <ImageView
+                style="@style/RowIcon"
+                android:src="@drawable/ic_progress" />
+
+            <TextView
+                style="@style/RowTitle"
+                android:text="@string/strength_records" />
+
+            <ImageView style="@style/RowArrow" />
+        </LinearLayout>
+
+        <View style="@style/Divider" />
+
+        <LinearLayout
+            android:id="@+id/btnLibrary"
+            style="@style/Row">
+
+            <ImageView
+                style="@style/RowIcon"
+                android:src="@drawable/ic_search" />
+
+            <TextView
+                style="@style/RowTitle"
+                android:text="@string/exercise_library" />
+
+            <ImageView style="@style/RowArrow" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        style="@style/SectionTitle"
+        android:text="@string/training_days" />
+
+    <TextView
+        android:id="@+id/tvEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/no_plan"
+        android:textAppearance="@style/Text.Secondary" />
+</LinearLayout>

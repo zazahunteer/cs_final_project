@@ -109,4 +109,54 @@
         <item name="android:layout_marginBottom">@dimen/space_s</item>
         <item name="android:textAppearance">@style/Text.Section</item>
     </style>
+
+    <!-- Nutrition and Recovery on Today: a card with an icon and two lines -->
+    <style name="DailyCell">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_daily_cell</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">76dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:padding">@dimen/card_padding_compact</item>
+    </style>
+
+    <style name="DailyIcon">
+        <item name="android:layout_width">@dimen/avatar_small</item>
+        <item name="android:layout_height">@dimen/avatar_small</item>
+        <item name="android:background">@drawable/bg_tint_disc</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:padding">@dimen/space_s</item>
+    </style>
+
+    <style name="DailyText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/space_m</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!-- A big button of the account screen -->
+    <style name="AccountTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_account_tile</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:minHeight">96dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/space_m</item>
+    </style>
+
+    <!-- The circle with an icon on a screen that has nothing to show -->
+    <style name="EmptyIcon">
+        <item name="android:layout_width">@dimen/empty_icon</item>
+        <item name="android:layout_height">@dimen/empty_icon</item>
+        <item name="android:background">@drawable/bg_circle_accent</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:padding">@dimen/space_l</item>
+        <item name="tint">@color/volt</item>
+    </style>
 </resources>

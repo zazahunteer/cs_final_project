@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_s"
+        android:background="@drawable/bg_account_shell"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingTop="@dimen/space_m"
+        android:paddingEnd="@dimen/screen_margin"
+        android:paddingBottom="@dimen/space_xl">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="-12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/account"
+                android:textAppearance="@style/Text.Secondary" />
+
+            <Button
+                android:id="@+id/btnClose"
+                style="@style/Button.Icon"
+                android:contentDescription="@string/close"
+                app:icon="@drawable/ic_close"
+                app:iconTint="@color/text" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvInitial"
+                android:layout_width="@dimen/empty_icon"
+                android:layout_height="@dimen/empty_icon"
+                android:background="@drawable/bg_avatar"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:textAppearance="@style/Text.Feature" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_l"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/Text.Metric"
+                    app:lineHeight="34sp" />
+
+                <TextView
+                    android:id="@+id/tvEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="@style/Text.Secondary" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnEdit"
+            style="@style/Button.Outlined"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:text="@string/edit_profile"
+            app:icon="@drawable/ic_edit"
+            app:iconSize="@dimen/icon_size_small" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xl"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/btnRecords"
+                style="@style/AccountTile"
+                android:layout_marginEnd="@dimen/space_m">
+
+                <ImageView
+                    style="@style/RowIcon"
+                    android:src="@drawable/ic_eq_barbell" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:text="@string/strength_records"
+                    android:textAppearance="@style/Text.Title" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnHistory"
+                style="@style/AccountTile">
+
+                <ImageView
+                    style="@style/RowIcon"
+                    android:src="@drawable/ic_history" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:text="@string/workout_history"
+                    android:textAppearance="@style/Text.Title" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="@string/training" />
+
+        <LinearLayout
+            android:id="@+id/btnGoal"
+            style="@style/Row">
+
+            <TextView
+                style="@style/RowTitle"
+                android:text="@string/training_goal" />
+
+            <TextView
+                android:id="@+id/tvGoal"
+                style="@style/RowValue" />
+
+            <ImageView style="@style/RowArrow" />
+        </LinearLayout>
+
+        <View style="@style/Divider" />
+
+        <LinearLayout
+            android:id="@+id/btnDays"
+            style="@style/Row">
+
+            <TextView
+                style="@style/RowTitle"
+                android:text="@string/days_a_week" />
+
+            <TextView
+                android:id="@+id/tvDays"
+                style="@style/RowValue" />
+
+            <ImageView style="@style/RowArrow" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="@string/preferences" />
+
+        <LinearLayout style="@style/Row">
+
+            <TextView
+                style="@style/RowTitle"
+                android:text="@string/units" />
+
+            <TextView
+                style="@style/RowValue"
+                android:text="@string/kg" />
+        </LinearLayout>
+
+        <View style="@style/Divider" />
+
+        <LinearLayout
+            android:id="@+id/btnReminder"
+            style="@style/Row">
+
+            <TextView
+                style="@style/RowTitle"
+                android:text="@string/reminder" />
+
+            <TextView
+                android:id="@+id/tvReminder"
+                style="@style/RowValue" />
+
+            <ImageView style="@style/RowArrow" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnLogout"
+            style="@style/Button.Ghost.Danger"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/section_gap"
+            android:text="@string/sign_out" />
+    </LinearLayout>
+</ScrollView>

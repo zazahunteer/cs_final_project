@@ -1,84 +1,192 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
-
-    <TextView
-        android:id="@+id/tvHello"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/app_name"
-        android:textColor="@color/text"
-        android:textSize="28sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/your_plan"
-        android:textColor="@color/text_secondary" />
-
-    <ListView
-        android:id="@+id/lvPlan"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-
-    <TextView
-        android:id="@+id/tvEmpty"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:text="@string/no_plan" />
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <Button
-            android:id="@+id/btnHistory"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/history" />
+        <include
+            android:id="@+id/header"
+            layout="@layout/view_header" />
 
-        <Button
-            android:id="@+id/btnProgress"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
             android:layout_weight="1"
-            android:text="@string/progress" />
+            android:clipToPadding="false"
+            android:paddingBottom="@dimen/tab_bar_space"
+            android:scrollbars="none">
 
-        <Button
-            android:id="@+id/btnCoach"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/coach" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/screen_margin"
+                android:paddingTop="@dimen/space_xs"
+                android:paddingEnd="@dimen/screen_margin">
+
+                <com.google.android.material.card.MaterialCardView style="@style/Card.Hero">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/up_next"
+                            android:textAppearance="@style/Text.Overline.Accent" />
+
+                        <TextView
+                            android:id="@+id/tvWorkoutTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_s"
+                            android:text="@string/loading_plan"
+                            android:textAppearance="@style/Text.Feature"
+                            app:lineHeight="30sp" />
+
+                        <TextView
+                            android:id="@+id/tvWorkoutInfo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:text="@string/loading_hint"
+                            android:textAppearance="@style/Text.Secondary.Num" />
+
+                        <Button
+                            android:id="@+id/btnStart"
+                            style="@style/Button.Primary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_l"
+                            android:enabled="false"
+                            android:text="@string/start_workout"
+                            app:icon="@drawable/ic_play" />
+
+                        <Button
+                            android:id="@+id/btnOtherDay"
+                            style="@style/Button.Ghost.Muted"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="-12dp"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:layout_marginBottom="-8dp"
+                            android:text="@string/other_day" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/btnNutrition"
+                        style="@style/DailyCell"
+                        android:layout_marginEnd="@dimen/space_s">
+
+                        <ImageView
+                            style="@style/DailyIcon"
+                            android:src="@drawable/ic_cat_nutrition"
+                            app:tint="@color/tint_carbs" />
+
+                        <LinearLayout style="@style/DailyText">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nutrition"
+                                android:textAppearance="@style/Text.Caption"
+                                android:textColor="@color/text_secondary" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/log_food"
+                                android:textAppearance="@style/Text.Title" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btnRecovery"
+                        style="@style/DailyCell">
+
+                        <ImageView
+                            style="@style/DailyIcon"
+                            android:src="@drawable/ic_cat_recovery"
+                            app:tint="@color/tint_recovery" />
+
+                        <LinearLayout style="@style/DailyText">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/recovery"
+                                android:textAppearance="@style/Text.Caption"
+                                android:textColor="@color/text_secondary" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/check_in"
+                                android:textAppearance="@style/Text.Title" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_gap"
+                    android:layout_marginBottom="@dimen/space_s"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/this_week"
+                        android:textAppearance="@style/Text.Section" />
+
+                    <Button
+                        android:id="@+id/btnCalendar"
+                        style="@style/Button.Ghost.Muted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="-8dp"
+                        android:text="@string/calendar"
+                        app:icon="@drawable/ic_calendar" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/weekStrip"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_group"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/space_xs"
+                    android:paddingTop="@dimen/space_m"
+                    android:paddingEnd="@dimen/space_xs"
+                    android:paddingBottom="@dimen/space_m" />
+            </LinearLayout>
+        </ScrollView>
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+    <FrameLayout style="@style/TabBarPlace">
 
-        <Button
-            android:id="@+id/btnSettings"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/settings" />
-
-        <Button
-            android:id="@+id/btnLogout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/logout" />
-    </LinearLayout>
-</LinearLayout>
+        <include
+            android:id="@+id/tabBar"
+            layout="@layout/view_tab_bar" />
+    </FrameLayout>
+</FrameLayout>

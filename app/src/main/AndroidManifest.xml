@@ -40,6 +40,19 @@
             android:name=".ui.MainActivity"
             android:screenOrientation="portrait" />
         <activity
+            android:name=".ui.PlanActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.GroupActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.AccountActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.LibraryActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.LiftLogic.Flat" />
+        <activity
             android:name=".ui.WorkoutActivity"
             android:screenOrientation="portrait" />
         <activity
