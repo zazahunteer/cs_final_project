@@ -6,12 +6,12 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.CheckBox;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.chip.Chip;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -37,7 +37,7 @@ public class SetupActivity extends AppCompatActivity {
     private DatabaseReference userRef;
     private ValueEventListener profileListener;
     /** The place in the array plus 1 is the number of the day: 1 is Sunday. */
-    private CheckBox[] dayBoxes;
+    private Chip[] dayChips;
     private SharedPreferences prefs;
 
     @Override
@@ -45,8 +45,8 @@ public class SetupActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivitySetupBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        dayBoxes = new CheckBox[]{binding.cbSunday, binding.cbMonday, binding.cbTuesday,
-                binding.cbWednesday, binding.cbThursday, binding.cbFriday, binding.cbSaturday};
+        dayChips = new Chip[]{binding.chipSunday, binding.chipMonday, binding.chipTuesday,
+                binding.chipWednesday, binding.chipThursday, binding.chipFriday, binding.chipSaturday};
 
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
         userRef = FirebaseDatabase.getInstance().getReference("users").child(uid);
@@ -57,7 +57,16 @@ public class SetupActivity extends AppCompatActivity {
         binding.etHour.setText(String.valueOf(hour));
         binding.etMinute.setText(String.valueOf(prefs.getInt(ReminderScheduler.KEY_MINUTE, 0)));
         askNotificationPermission();
+        setClicks();
+    }
 
+    private void setClicks() {
+        binding.toolbar.setNavigationOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish();
+            }
+        });
         binding.btnSave.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -102,14 +111,14 @@ public class SetupActivity extends AppCompatActivity {
             return;
         }
         if (UserProfile.GOAL_STRENGTH.equals(profile.getGoal())) {
-            binding.rbStrength.setChecked(true);
+            binding.chipStrength.setChecked(true);
         } else if (UserProfile.GOAL_MUSCLE.equals(profile.getGoal())) {
-            binding.rbMuscle.setChecked(true);
+            binding.chipMuscle.setChecked(true);
         } else {
-            binding.rbFitness.setChecked(true);
+            binding.chipFitness.setChecked(true);
         }
-        for (int i = 0; i < dayBoxes.length; i++) {
-            dayBoxes[i].setChecked(profile.getTrainingDays().contains(i + 1));
+        for (int i = 0; i < dayChips.length; i++) {
+            dayChips[i].setChecked(profile.getTrainingDays().contains(i + 1));
         }
     }
 
@@ -117,9 +126,10 @@ public class SetupActivity extends AppCompatActivity {
         String name = binding.etName.getText().toString().trim();
         ArrayList<Integer> days = getChosenDays();
         if (name.isEmpty()) {
-            Toast.makeText(this, R.string.fill_all_fields, Toast.LENGTH_SHORT).show();
+            binding.tilName.setError(getString(R.string.field_empty));
             return;
         }
+        binding.tilName.setError(null);
         if (days.isEmpty()) {
             Toast.makeText(this, R.string.choose_a_day, Toast.LENGTH_SHORT).show();
             return;
@@ -151,10 +161,10 @@ public class SetupActivity extends AppCompatActivity {
     }
 
     private String getChosenGoal() {
-        if (binding.rbStrength.isChecked()) {
+        if (binding.chipStrength.isChecked()) {
             return UserProfile.GOAL_STRENGTH;
         }
-        if (binding.rbMuscle.isChecked()) {
+        if (binding.chipMuscle.isChecked()) {
             return UserProfile.GOAL_MUSCLE;
         }
         return UserProfile.GOAL_FITNESS;
@@ -162,8 +172,8 @@ public class SetupActivity extends AppCompatActivity {
 
     private ArrayList<Integer> getChosenDays() {
         ArrayList<Integer> days = new ArrayList<>();
-        for (int i = 0; i < dayBoxes.length; i++) {
-            if (dayBoxes[i].isChecked()) {
+        for (int i = 0; i < dayChips.length; i++) {
+            if (dayChips[i].isChecked()) {
                 days.add(i + 1);
             }
         }

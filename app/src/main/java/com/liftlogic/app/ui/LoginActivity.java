@@ -10,14 +10,15 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
+import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.liftlogic.app.R;
 import com.liftlogic.app.databinding.ActivityLoginBinding;
 
 /**
- * The first screen: log in with email and password.
- * A user who is already logged in goes straight to MainActivity.
+ * Log in with email and password. SplashActivity opens this screen
+ * when the user is not logged in.
  *
  */
 public class LoginActivity extends AppCompatActivity {
@@ -47,7 +48,7 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
-    /** Runs at the start and also when the user comes back from RegisterActivity. */
+    /** After a registration the user is already logged in when this screen comes back. */
     @Override
     protected void onStart() {
         super.onStart();
@@ -59,8 +60,9 @@ public class LoginActivity extends AppCompatActivity {
     private void login() {
         String email = binding.etEmail.getText().toString().trim();
         String password = binding.etPassword.getText().toString();
+        showEmptyError(binding.tilEmail, email);
+        showEmptyError(binding.tilPassword, password);
         if (email.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, R.string.fill_all_fields, Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -79,6 +81,15 @@ public class LoginActivity extends AppCompatActivity {
                         }
                     }
                 });
+    }
+
+    /** Writes an error under an empty field. Null removes the old error. */
+    private void showEmptyError(TextInputLayout layout, String text) {
+        if (text.isEmpty()) {
+            layout.setError(getString(R.string.field_empty));
+        } else {
+            layout.setError(null);
+        }
     }
 
     private void openMain() {

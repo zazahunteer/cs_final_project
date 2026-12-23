@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
+import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
@@ -45,21 +46,38 @@ public class RegisterActivity extends AppCompatActivity {
                 checkFields();
             }
         });
+        binding.btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish();
+            }
+        });
     }
 
     private void checkFields() {
         String name = binding.etName.getText().toString().trim();
         String email = binding.etEmail.getText().toString().trim();
         String password = binding.etPassword.getText().toString();
+        showEmptyError(binding.tilName, name);
+        showEmptyError(binding.tilEmail, email);
+        showEmptyError(binding.tilPassword, password);
         if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, R.string.fill_all_fields, Toast.LENGTH_SHORT).show();
             return;
         }
         if (password.length() < MIN_PASSWORD) {
-            Toast.makeText(this, R.string.password_too_short, Toast.LENGTH_SHORT).show();
+            binding.tilPassword.setError(getString(R.string.password_too_short));
             return;
         }
         register(name, email, password);
+    }
+
+    /** Writes an error under an empty field. Null removes the old error. */
+    private void showEmptyError(TextInputLayout layout, String text) {
+        if (text.isEmpty()) {
+            layout.setError(getString(R.string.field_empty));
+        } else {
+            layout.setError(null);
+        }
     }
 
     private void register(String name, String email, String password) {
