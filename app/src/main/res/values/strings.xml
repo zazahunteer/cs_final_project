@@ -36,7 +36,7 @@
     <string name="exercises">Exercises. Tap one to choose it.</string>
     <string name="target">Target: %1$s</string>
     <string name="target_first_time">Target: %1$d reps, pick the weight</string>
-    <string name="weight_kg">Weight, kg</string>
+    <string name="weight_kg">Weight · kg</string>
     <string name="reps">Reps</string>
     <string name="save_set">Save set</string>
     <string name="wrong_set">Check the numbers. Weight: more than 0, up to 500 kg. Reps: 1 to 100.</string>

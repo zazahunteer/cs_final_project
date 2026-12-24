@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- The dark theme of the whole app. It gives every component its default style,
-         so a screen says what it shows and not how it looks. -->
     <style name="Theme.LiftLogic" parent="Theme.Material3.Dark.NoActionBar">
-        <!-- Colors -->
         <item name="colorPrimary">@color/volt</item>
         <item name="colorOnPrimary">@color/on_volt</item>
         <item name="colorPrimaryContainer">@color/selected_surface</item>
@@ -27,15 +24,12 @@
         <item name="colorControlHighlight">@color/ripple</item>
         <item name="colorControlActivated">@color/volt</item>
 
-        <!-- The background is drawn by the window, so it also continues
-             behind the status bar and the navigation bar. -->
         <item name="android:windowBackground">@drawable/bg_canvas</item>
         <item name="android:statusBarColor">@color/transparent</item>
-        <item name="android:navigationBarColor">@color/transparent</item>
+        <item name="android:navigationBarColor">@color/canvas_low</item>
         <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
         <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/bg</item>
 
-        <!-- Text -->
         <item name="android:textViewStyle">@style/TextViewDefault</item>
         <item name="textAppearanceBodyLarge">@style/Text.Body</item>
         <item name="textAppearanceBodyMedium">@style/Text.Body</item>
@@ -45,12 +39,10 @@
         <item name="android:textColorSecondary">@color/text_secondary</item>
         <item name="android:textColorHint">@color/text_muted</item>
 
-        <!-- Corners -->
         <item name="shapeAppearanceCornerSmall">@style/Shape.Small</item>
         <item name="shapeAppearanceCornerMedium">@style/Shape.Button</item>
         <item name="shapeAppearanceCornerLarge">@style/Shape.Large</item>
 
-        <!-- The default style of every component -->
         <item name="materialButtonStyle">@style/Button.Primary</item>
         <item name="borderlessButtonStyle">@style/Button.Ghost</item>
         <item name="textInputStyle">@style/Input</item>
@@ -65,8 +57,8 @@
         <item name="linearProgressIndicatorStyle">@style/Progress.Linear</item>
     </style>
 
-    <!-- The same theme with one flat color behind forms and long lists -->
     <style name="Theme.LiftLogic.Flat">
         <item name="android:windowBackground">@color/canvas_flat</item>
+        <item name="android:navigationBarColor">@color/transparent</item>
     </style>
 </resources>

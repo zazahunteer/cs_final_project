@@ -12,10 +12,6 @@ import com.liftlogic.app.model.SetEntry;
 
 import java.util.ArrayList;
 
-/**
- * Shows the sets of one workout in a ListView.
- *
- */
 public class SetAdapter extends ArrayAdapter<SetEntry> {
 
     private ExerciseCatalog catalog = new ExerciseCatalog();
@@ -29,8 +25,11 @@ public class SetAdapter extends ArrayAdapter<SetEntry> {
         ItemSetBinding binding = ItemSetBinding.inflate(
                 LayoutInflater.from(getContext()), parent, false);
         SetEntry set = getItem(position);
+        binding.tvNumber.setText(String.valueOf(position + 1));
         binding.tvName.setText(catalog.findName(set.getExerciseId()));
         binding.tvResult.setText(set.toString());
+        binding.tvName.setVisibility(View.VISIBLE);
+        binding.ivEdit.setVisibility(View.VISIBLE);
         return binding.getRoot();
     }
 }

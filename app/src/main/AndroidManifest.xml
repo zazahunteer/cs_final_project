@@ -54,7 +54,8 @@
             android:theme="@style/Theme.LiftLogic.Flat" />
         <activity
             android:name=".ui.WorkoutActivity"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.LiftLogic.Flat" />
         <activity
             android:name=".ui.HistoryActivity"
             android:screenOrientation="portrait" />

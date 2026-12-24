@@ -8,9 +8,9 @@ import android.widget.AdapterView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -19,7 +19,6 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.liftlogic.app.R;
 import com.liftlogic.app.adapter.PlannedExerciseAdapter;
-import com.liftlogic.app.adapter.SetAdapter;
 import com.liftlogic.app.databinding.ActivityWorkoutBinding;
 import com.liftlogic.app.logic.ExerciseCatalog;
 import com.liftlogic.app.logic.ProgressionEngine;
@@ -53,10 +52,9 @@ public class WorkoutActivity extends AppCompatActivity {
     private ArrayList<Workout> history = new ArrayList<>();
     private ArrayList<SetEntry> sets = new ArrayList<>();
     private PlannedExerciseAdapter exerciseAdapter;
-    private SetAdapter setAdapter;
     private RecordTracker recordTracker;
-    /** The exercise that the user does now. It is null until the plan is loaded. */
-    private Exercise selected;
+    /** The open sheet with the weight and the reps. */
+    private SetSheet sheet;
     private CountDownTimer timer;
 
     @Override
@@ -65,10 +63,14 @@ public class WorkoutActivity extends AppCompatActivity {
         binding = ActivityWorkoutBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        exerciseAdapter = new PlannedExerciseAdapter(this, plannedExercises);
+        exerciseAdapter = new PlannedExerciseAdapter(this, plannedExercises, sets, history,
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View button) {
+                        openSheet((int) button.getTag());
+                    }
+                });
         binding.lvExercises.setAdapter(exerciseAdapter);
-        setAdapter = new SetAdapter(this, sets);
-        binding.lvSets.setAdapter(setAdapter);
 
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
         userRef = FirebaseDatabase.getInstance().getReference("users").child(uid);
@@ -85,7 +87,10 @@ public class WorkoutActivity extends AppCompatActivity {
                 readHistory(snapshot.child("workouts"));
                 DayPlan dayPlan = snapshot.child("plan").child(day).getValue(DayPlan.class);
                 if (dayPlan != null) {
-                    showDay(dayPlan);
+                    binding.toolbar.setTitle(dayPlan.getTitle());
+                    plannedExercises.clear();
+                    plannedExercises.addAll(dayPlan.getExercises());
+                    exerciseAdapter.notifyDataSetChanged();
                 }
             }
 
@@ -110,27 +115,17 @@ public class WorkoutActivity extends AppCompatActivity {
         });
     }
 
-    private void showDay(DayPlan dayPlan) {
-        binding.tvTitle.setText(dayPlan.getTitle());
-        plannedExercises.clear();
-        plannedExercises.addAll(dayPlan.getExercises());
-        exerciseAdapter.notifyDataSetChanged();
-        if (!plannedExercises.isEmpty()) {
-            selectExercise(plannedExercises.get(0));
-        }
-    }
-
     private void setClicks() {
+        binding.toolbar.setNavigationOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onBackPressed();
+            }
+        });
         binding.lvExercises.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                selectExercise(plannedExercises.get(position));
-            }
-        });
-        binding.btnSave.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                saveSet();
+                exerciseAdapter.setCurrent(position);
             }
         });
         binding.btnFinish.setOnClickListener(new View.OnClickListener() {
@@ -141,62 +136,67 @@ public class WorkoutActivity extends AppCompatActivity {
         });
     }
 
-    private void selectExercise(PlannedExercise planned) {
-        selected = catalog.findById(planned.getExerciseId());
-        if (selected == null) {
-            return;
+    /** Opens the sheet for the next set. It starts with the last set, or with the target. */
+    private void openSheet(int position) {
+        exerciseAdapter.setCurrent(position);
+        PlannedExercise planned = plannedExercises.get(position);
+        Exercise exercise = catalog.findById(planned.getExerciseId());
+        SetEntry target = new ProgressionEngine().suggest(exercise, planned, history);
+        SetEntry start = target;
+        for (SetEntry set : sets) {
+            if (set.getExerciseId().equals(exercise.getId())) {
+                start = set;
+            }
         }
-        SetEntry target = new ProgressionEngine().suggest(selected, planned, history);
-        binding.tvSelected.setText(selected.getName());
-        binding.tvTarget.setText(getString(R.string.target, target.toString()));
-        binding.etWeight.setText(String.valueOf(target.getWeight()));
-        binding.etReps.setText(String.valueOf(target.getReps()));
-        // A bodyweight exercise always has weight 0, so the field is off.
-        binding.etWeight.setEnabled(selected.isWeighted());
-        if (selected.isWeighted() && target.getWeight() == 0) {
-            binding.tvTarget.setText(getString(R.string.target_first_time, target.getReps()));
-            binding.etWeight.setText("");
-        }
+        sheet = new SetSheet(this, exercise, start, new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                saveSet();
+            }
+        });
+        sheet.show(PlannedExerciseAdapter.makeTargetText(this, exercise, target));
     }
 
     private void saveSet() {
-        if (selected == null) {
-            return;
-        }
-        String weightText = binding.etWeight.getText().toString().trim();
-        String repsText = binding.etReps.getText().toString().trim();
-        SetEntry set = selected.makeSet(weightText, repsText);
+        SetEntry set = sheet.readSet();
         if (set == null) {
-            Toast.makeText(this, R.string.wrong_set, Toast.LENGTH_LONG).show();
             return;
         }
+        sheet.close();
         sets.add(set);
-        setAdapter.notifyDataSetChanged();
-        binding.lvSets.setSelection(sets.size() - 1);
+        exerciseAdapter.notifyDataSetChanged();
         recordTracker.addSet(set);
         startTimer();
     }
 
     private void showRecord(SetEntry set) {
         String name = catalog.findName(set.getExerciseId());
-        String text = getString(R.string.new_record, name, set.toString());
-        Toast.makeText(this, text, Toast.LENGTH_LONG).show();
+        Toast.makeText(this, getString(R.string.new_record, name, set), Toast.LENGTH_LONG).show();
     }
 
     private void startTimer() {
         stopTimer();
+        binding.timerPanel.setVisibility(View.VISIBLE);
+        binding.tvTimerTitle.setText(R.string.rest);
         timer = new CountDownTimer(REST_TIME, ONE_SECOND) {
             @Override
             public void onTick(long timeLeft) {
-                binding.tvTimer.setText(getString(R.string.rest_left, timeLeft / ONE_SECOND));
+                showTimeLeft(timeLeft);
             }
 
             @Override
             public void onFinish() {
-                binding.tvTimer.setText(R.string.rest_over);
+                showTimeLeft(0);
+                binding.tvTimerTitle.setText(R.string.rest_over);
             }
         };
         timer.start();
+    }
+
+    private void showTimeLeft(long timeLeft) {
+        long seconds = timeLeft / ONE_SECOND;
+        binding.tvTimer.setText(getString(R.string.timer_format, seconds / 60, seconds % 60));
+        binding.timerProgress.setProgress((int) (timeLeft * 100 / REST_TIME));
     }
 
     private void stopTimer() {
@@ -210,7 +210,7 @@ public class WorkoutActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.no_sets, Toast.LENGTH_SHORT).show();
             return;
         }
-        String title = binding.tvTitle.getText().toString();
+        String title = binding.toolbar.getTitle().toString();
         Workout workout = new Workout(null, title, System.currentTimeMillis(), sets);
         userRef.child("workouts").push().setValue(workout);
         Toast.makeText(this, R.string.workout_saved, Toast.LENGTH_SHORT).show();
@@ -227,7 +227,7 @@ public class WorkoutActivity extends AppCompatActivity {
     }
 
     private void askBeforeLeaving() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this);
         builder.setTitle(R.string.leave_title);
         builder.setMessage(R.string.leave_message);
         builder.setNegativeButton(R.string.stay, null);

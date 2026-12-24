@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <!-- Text. The weight comes from the font file, never from textStyle=bold -->
     <style name="Text" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:fontFamily">@font/geist_regular</item>
         <item name="fontFamily">@font/geist_regular</item>
@@ -151,7 +149,6 @@
         <item name="android:letterSpacing">0</item>
     </style>
 
-    <!-- Shapes: how round the corners are -->
     <style name="Shape.Button" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">@dimen/radius_m</item>
@@ -180,7 +177,6 @@
         <item name="cornerSizeBottomRight">0dp</item>
     </style>
 
-    <!-- Cards and rows -->
     <style name="Card" parent="Widget.Material3.CardView.Filled">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -220,7 +216,6 @@
         <item name="android:background">@color/outline</item>
     </style>
 
-    <!-- Buttons -->
     <style name="Button.Primary" parent="Widget.Material3.Button">
         <item name="android:minHeight">@dimen/button_height</item>
         <item name="android:insetTop">0dp</item>
@@ -339,7 +334,6 @@
         <item name="shapeAppearanceOverlay">@style/Shape.Small</item>
     </style>
 
-    <!-- Input fields -->
     <style name="Input" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -391,7 +385,6 @@
         <item name="android:importantForAutofill">no</item>
     </style>
 
-    <!-- Chips -->
     <style name="Chip" parent="Widget.Material3.Chip.Filter">
         <item name="chipBackgroundColor">@color/chip_bg</item>
         <item name="android:textColor">@color/chip_text</item>
@@ -413,7 +406,6 @@
         <item name="chipSpacingVertical">@dimen/space_xs</item>
     </style>
 
-    <!-- Toolbar, dialogs, the bottom sheet, progress -->
     <style name="Toolbar" parent="Widget.Material3.Toolbar">
         <item name="android:background">@color/transparent</item>
         <item name="titleTextAppearance">@style/Text.ToolbarTitle</item>
@@ -455,6 +447,7 @@
     <style name="SheetTheme" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Sheet</item>
         <item name="enableEdgeToEdge">true</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
         <item name="android:navigationBarColor">@color/transparent</item>
         <item name="android:statusBarColor">@color/transparent</item>
     </style>

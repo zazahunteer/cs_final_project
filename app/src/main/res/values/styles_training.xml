@@ -159,4 +159,21 @@
         <item name="android:padding">@dimen/space_l</item>
         <item name="tint">@color/volt</item>
     </style>
+
+    <!-- A line of the set sheet: a word on the left, minus, number and plus on the right -->
+    <style name="StepperRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="Stepper">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_stepper</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:padding">@dimen/space_xs</item>
+    </style>
 </resources>
