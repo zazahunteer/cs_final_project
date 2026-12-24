@@ -4,7 +4,10 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.util.AttributeSet;
+import android.util.TypedValue;
 import android.view.View;
+
+import androidx.core.content.res.ResourcesCompat;
 
 import com.liftlogic.app.R;
 
@@ -21,6 +24,7 @@ public class ProgressChartView extends View {
     private ArrayList<Double> results = new ArrayList<>();
     private ArrayList<String> dates = new ArrayList<>();
     private Paint linePaint;
+    private Paint gridPaint;
     private Paint textPaint;
     /** How many pixels are in one dp on this phone. */
     private float density;
@@ -34,12 +38,20 @@ public class ProgressChartView extends View {
         space = 48 * density;
 
         linePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        linePaint.setColor(context.getColor(R.color.accent));
-        linePaint.setStrokeWidth(3 * density);
+        linePaint.setColor(context.getColor(R.color.volt));
+        linePaint.setStrokeWidth(2.25f * density);
+        linePaint.setStrokeCap(Paint.Cap.ROUND);
+
+        gridPaint = new Paint();
+        gridPaint.setColor(context.getColor(R.color.outline));
+        gridPaint.setStrokeWidth(density);
 
         textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         textPaint.setColor(context.getColor(R.color.text_secondary));
-        textPaint.setTextSize(14 * density);
+        textPaint.setTypeface(ResourcesCompat.getFont(context, R.font.geist_regular));
+        // sp and not dp: the text grows with the font size of the phone.
+        textPaint.setTextSize(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_SP, 12, getResources().getDisplayMetrics()));
     }
 
     /** Every result has its date at the same place in the other list. */
@@ -57,15 +69,25 @@ public class ProgressChartView extends View {
             canvas.drawText(getContext().getString(R.string.no_results), space, getHeight() / 2f, textPaint);
             return;
         }
+        drawGrid(canvas);
         for (int i = 0; i < results.size(); i++) {
             float x = findX(i);
             float y = findY(results.get(i));
-            canvas.drawCircle(x, y, 5 * density, linePaint);
+            canvas.drawCircle(x, y, 4 * density, linePaint);
             if (i > 0) {
                 canvas.drawLine(findX(i - 1), findY(results.get(i - 1)), x, y, linePaint);
             }
         }
         drawLabels(canvas);
+    }
+
+    /** Three thin lines: at the biggest result, in the middle and at the smallest result. */
+    private void drawGrid(Canvas canvas) {
+        float height = getHeight() - 2 * space;
+        for (int i = 0; i < 3; i++) {
+            float y = space + height * i / 2;
+            canvas.drawLine(space, y, getWidth(), y, gridPaint);
+        }
     }
 
     /** Writes the biggest and the smallest result on the left, and two dates below. */

@@ -8,9 +8,9 @@ import android.widget.AdapterView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -24,10 +24,6 @@ import com.liftlogic.app.model.Workout;
 
 import java.util.ArrayList;
 
-/**
- * The list of finished workouts. A tap opens a workout, a long press deletes it.
- *
- */
 public class HistoryActivity extends AppCompatActivity {
 
     private ActivityHistoryBinding binding;
@@ -45,7 +41,7 @@ public class HistoryActivity extends AppCompatActivity {
         workouts = new ArrayList<>();
         adapter = new WorkoutAdapter(this, workouts);
         binding.lvWorkouts.setAdapter(adapter);
-        binding.lvWorkouts.setEmptyView(binding.tvEmpty);
+        binding.lvWorkouts.setEmptyView(binding.emptyView);
 
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
         workoutsRef = FirebaseDatabase.getInstance().getReference("users").child(uid).child("workouts");
@@ -61,10 +57,14 @@ public class HistoryActivity extends AppCompatActivity {
                 for (DataSnapshot child : snapshot.getChildren()) {
                     Workout workout = child.getValue(Workout.class);
                     workout.setKey(child.getKey());
-                    // Place 0 puts the newest workout at the top.
                     workouts.add(0, workout);
                 }
                 adapter.notifyDataSetChanged();
+                if (workouts.isEmpty()) {
+                    binding.tvHelp.setVisibility(View.GONE);
+                } else {
+                    binding.tvHelp.setVisibility(View.VISIBLE);
+                }
             }
 
             @Override
@@ -76,6 +76,12 @@ public class HistoryActivity extends AppCompatActivity {
     }
 
     private void setClicks() {
+        binding.toolbar.setNavigationOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish();
+            }
+        });
         binding.lvWorkouts.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
@@ -88,14 +94,13 @@ public class HistoryActivity extends AppCompatActivity {
             @Override
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
                 askBeforeDelete(workouts.get(position));
-                // True means that this was a long press, so the normal click does not run.
                 return true;
             }
         });
     }
 
     private void askBeforeDelete(Workout workout) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this);
         builder.setTitle(R.string.delete_title);
         builder.setMessage(workout.toString());
         builder.setNegativeButton(R.string.cancel, null);

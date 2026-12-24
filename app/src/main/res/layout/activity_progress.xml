@@ -1,34 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:fitsSystemWindows="true">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/progress"
-        android:textColor="@color/text"
-        android:textSize="28sp"
-        android:textStyle="bold" />
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/tvSelected"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/choose_exercise"
-        android:textColor="@color/text_secondary"
-        android:textSize="16sp" />
+        <include
+            android:id="@+id/header"
+            layout="@layout/view_header" />
 
-    <com.liftlogic.app.helper.ProgressChartView
-        android:id="@+id/chart"
-        android:layout_width="match_parent"
-        android:layout_height="240dp" />
+        <LinearLayout
+            style="@style/SegmentGroup"
+            android:layout_marginStart="@dimen/screen_margin"
+            android:layout_marginTop="@dimen/space_xs"
+            android:layout_marginEnd="@dimen/screen_margin">
 
-    <ListView
-        android:id="@+id/lvExercises"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-</LinearLayout>
+            <TextView
+                android:id="@+id/segmentStrength"
+                style="@style/Segment"
+                android:text="@string/strength" />
+
+            <TextView
+                android:id="@+id/segmentVolume"
+                style="@style/Segment"
+                android:text="@string/volume" />
+
+            <TextView
+                android:id="@+id/segmentExercises"
+                style="@style/Segment"
+                android:text="@string/exercises_title" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/SegmentGroup"
+            android:layout_marginStart="@dimen/screen_margin"
+            android:layout_marginTop="@dimen/space_s"
+            android:layout_marginEnd="@dimen/screen_margin"
+            android:layout_marginBottom="@dimen/space_m"
+            android:background="@null">
+
+            <TextView
+                android:id="@+id/period4w"
+                style="@style/Segment"
+                android:text="@string/period_4w" />
+
+            <TextView
+                android:id="@+id/period12w"
+                style="@style/Segment"
+                android:text="@string/period_12w" />
+
+            <TextView
+                android:id="@+id/period1y"
+                style="@style/Segment"
+                android:text="@string/period_1y" />
+
+            <TextView
+                android:id="@+id/periodAll"
+                style="@style/Segment"
+                android:text="@string/period_all" />
+        </LinearLayout>
+
+        <ListView
+            android:id="@+id/lvExercises"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            android:listSelector="@color/transparent"
+            android:paddingStart="@dimen/screen_margin"
+            android:paddingEnd="@dimen/screen_margin"
+            android:paddingBottom="@dimen/tab_bar_space"
+            android:scrollbars="none" />
+    </LinearLayout>
+
+    <FrameLayout style="@style/TabBarPlace">
+
+        <include
+            android:id="@+id/tabBar"
+            layout="@layout/view_tab_bar" />
+    </FrameLayout>
+</FrameLayout>

@@ -32,7 +32,6 @@ public class WorkoutDetailsActivity extends AppCompatActivity {
 
     /** The key of the workout in Firebase. */
     public static final String EXTRA_KEY = "key";
-    private static final int NOTHING = -1;
 
     private ActivityWorkoutDetailsBinding binding;
     private DatabaseReference workoutRef;
@@ -41,7 +40,9 @@ public class WorkoutDetailsActivity extends AppCompatActivity {
     private ArrayList<SetEntry> sets = new ArrayList<>();
     private SetAdapter adapter;
     /** The place of the chosen set in the list. */
-    private int selectedPosition = NOTHING;
+    private int selectedPosition;
+    /** The open sheet with the weight and the reps. */
+    private SetSheet sheet;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -63,10 +64,10 @@ public class WorkoutDetailsActivity extends AppCompatActivity {
                 selectSet(position);
             }
         });
-        binding.btnSave.setOnClickListener(new View.OnClickListener() {
+        binding.toolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                saveChanges();
+                finish();
             }
         });
     }
@@ -81,7 +82,7 @@ public class WorkoutDetailsActivity extends AppCompatActivity {
                     finish();
                     return;
                 }
-                binding.tvTitle.setText(workout.getTitle());
+                binding.toolbar.setTitle(workout.getTitle());
                 sets.clear();
                 sets.addAll(workout.getSets());
                 adapter.notifyDataSetChanged();
@@ -95,6 +96,7 @@ public class WorkoutDetailsActivity extends AppCompatActivity {
         workoutRef.addValueEventListener(workoutListener);
     }
 
+    /** Opens the sheet with the old numbers of this set. */
     private void selectSet(int position) {
         SetEntry set = sets.get(position);
         Exercise exercise = catalog.findById(set.getExerciseId());
@@ -102,25 +104,21 @@ public class WorkoutDetailsActivity extends AppCompatActivity {
             return;
         }
         selectedPosition = position;
-        binding.tvSelected.setText(exercise.getName());
-        binding.etWeight.setText(String.valueOf(set.getWeight()));
-        binding.etWeight.setEnabled(exercise.isWeighted());
-        binding.etReps.setText(String.valueOf(set.getReps()));
+        sheet = new SetSheet(this, exercise, set, new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                saveChanges();
+            }
+        });
+        sheet.show(set.toString());
     }
 
     private void saveChanges() {
-        if (selectedPosition == NOTHING) {
-            Toast.makeText(this, R.string.choose_set, Toast.LENGTH_SHORT).show();
-            return;
-        }
-        Exercise exercise = catalog.findById(sets.get(selectedPosition).getExerciseId());
-        String weightText = binding.etWeight.getText().toString().trim();
-        String repsText = binding.etReps.getText().toString().trim();
-        SetEntry newSet = exercise.makeSet(weightText, repsText);
+        SetEntry newSet = sheet.readSet();
         if (newSet == null) {
-            Toast.makeText(this, R.string.wrong_set, Toast.LENGTH_LONG).show();
             return;
         }
+        sheet.close();
         workoutRef.child("sets").child(String.valueOf(selectedPosition)).setValue(newSet);
         Toast.makeText(this, R.string.set_changed, Toast.LENGTH_SHORT).show();
     }

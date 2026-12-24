@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:id="@+id/divider"
+        style="@style/Divider"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/row_height"
+        android:paddingStart="@dimen/card_padding"
+        android:paddingTop="@dimen/space_s"
+        android:paddingEnd="@dimen/card_padding"
+        android:paddingBottom="@dimen/space_s"
+        android:textAppearance="@style/Text.Title" />
+</LinearLayout>
