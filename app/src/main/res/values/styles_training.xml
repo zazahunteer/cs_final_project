@@ -176,4 +176,16 @@
         <item name="android:orientation">horizontal</item>
         <item name="android:padding">@dimen/space_xs</item>
     </style>
+
+    <!-- A message of the chat with the coach -->
+    <style name="Bubble">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/space_m</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:textAppearance">@style/Text.Body</item>
+    </style>
 </resources>

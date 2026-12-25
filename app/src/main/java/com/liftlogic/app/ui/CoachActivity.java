@@ -23,7 +23,7 @@ import com.liftlogic.app.model.Workout;
 import java.util.ArrayList;
 
 /**
- * The user writes a question and sees the answer of the AI coach.
+ * The tab Coach. The user writes a question and sees the answer of the AI coach.
  *
  */
 public class CoachActivity extends AppCompatActivity {
@@ -39,6 +39,10 @@ public class CoachActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityCoachBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        new TabBar(this, binding.tabBar, binding.tabBar.tabCoach);
+        binding.header.tvScreenTitle.setText(R.string.coach_title);
+        binding.segmentChat.setSelected(true);
+        binding.segmentReview.setOnClickListener(new DesignOnlyListener());
         coach = new AiCoach(this);
 
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
@@ -77,21 +81,39 @@ public class CoachActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.write_question, Toast.LENGTH_SHORT).show();
             return;
         }
-        binding.btnAsk.setEnabled(false);
-        binding.tvAnswer.setText(R.string.coach_thinks);
+        showWaiting(question);
         coach.ask(question, workouts, new FutureCallback<GenerateContentResponse>() {
             @Override
             public void onSuccess(GenerateContentResponse response) {
-                binding.btnAsk.setEnabled(true);
-                binding.tvAnswer.setText(response.getText());
+                showAnswer(response.getText());
             }
 
             @Override
             public void onFailure(@NonNull Throwable error) {
-                binding.btnAsk.setEnabled(true);
-                binding.tvAnswer.setText(getString(R.string.coach_error, error.getMessage()));
+                showAnswer(getString(R.string.coach_error, error.getMessage()));
+                // The question returns to the field, so the user can send it again.
+                if (binding.etQuestion.getText().toString().isEmpty()) {
+                    binding.etQuestion.setText(question);
+                }
             }
         });
+    }
+
+    /** The question moves from the field to its bubble, and the old answer disappears. */
+    private void showWaiting(String question) {
+        binding.tvQuestion.setText(question);
+        binding.tvQuestion.setVisibility(View.VISIBLE);
+        binding.etQuestion.setText("");
+        binding.tvAnswer.setVisibility(View.GONE);
+        binding.progress.setVisibility(View.VISIBLE);
+        binding.btnAsk.setEnabled(false);
+    }
+
+    private void showAnswer(String answer) {
+        binding.tvAnswer.setText(answer);
+        binding.tvAnswer.setVisibility(View.VISIBLE);
+        binding.progress.setVisibility(View.GONE);
+        binding.btnAsk.setEnabled(true);
     }
 
     @Override
