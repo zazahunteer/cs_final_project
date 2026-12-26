@@ -1,96 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Graphite palette (2026-11-25). Black, gray and off-white carry the hierarchy;
-         color is used only for small category icons and real status. -->
-
-    <!-- Canvas: the top of a dashboard, the middle step and the lower lift.
-         bg_canvas.xml draws them as one quiet gradient. -->
     <color name="canvas_top">#111214</color>
     <color name="canvas_mid">#17191C</color>
     <color name="canvas_low">#222428</color>
-    <!-- Flat fallback for workout logging, long lists, forms and dense charts -->
     <color name="canvas_flat">#151619</color>
 
-    <!-- Surfaces, from the darkest (page) to the lightest (raised parts) -->
     <color name="bg">#111214</color>
     <color name="surface">#1C1E22</color>
-    <!-- Active controls, fixed bars, sheets and dialogs -->
     <color name="surface_high">#24272B</color>
     <color name="surface_higher">#2E3136</color>
-    <!-- Quiet decorative separators -->
     <color name="outline">#303338</color>
-    <!-- A boundary that identifies a control: 5.6:1 on the canvas -->
     <color name="outline_strong">#8A8F97</color>
 
-    <!-- The translucent control layer. The opaque one has the same look and contrast
-         for devices and settings that limit visual effects. -->
-    <color name="glass">#E61C1E22</color>
     <color name="glass_opaque">#1F2125</color>
     <color name="glass_stroke">#1FFFFFFF</color>
-    <!-- The account sheet shell: nearly opaque charcoal with a faint cold glow at the top -->
     <color name="sheet_shell">#F51C1E22</color>
     <color name="sheet_shell_glow">#33607A94</color>
-    <!-- The selected tab: a higher charcoal pill, never a hue -->
     <color name="tab_selected">#383B41</color>
 
-    <!-- Text -->
     <color name="text">#F2F0EB</color>
     <color name="text_secondary">#B9BCC2</color>
     <color name="text_muted">#969BA3</color>
 
-    <!-- Primary action: an off-white surface with dark text and icon -->
     <color name="primary_action">#EEECE7</color>
     <color name="on_primary_action">#16181B</color>
     <color name="primary_action_pressed">#D6D4CF</color>
     <color name="primary_action_disabled">#3A3D42</color>
-    <!-- Selection: a higher charcoal surface with a light edge -->
     <color name="selected_surface">#33363C</color>
     <color name="selected_border">#8A8F97</color>
 
-    <!-- Compatibility names. The old lime accent ("volt") now points at the neutral
-         roles above, so every older layout, view and style turns graphite at once. -->
     <color name="volt">@color/primary_action</color>
     <color name="on_volt">@color/on_primary_action</color>
     <color name="volt_soft">#1FEEECE7</color>
     <color name="volt_border">#5CEEECE7</color>
-    <color name="volt_container">@color/selected_surface</color>
-    <color name="on_volt_container">@color/text</color>
 
-    <!-- Second neutral role kept for the Material slots that need one -->
-    <color name="blue">#91B9DA</color>
-    <color name="on_blue">#0D1B27</color>
-    <color name="blue_container">#1E2A35</color>
-    <color name="on_blue_container">#D9E7F2</color>
-
-    <!-- Category tints: small pictograms and chart accents only, always with text -->
-    <color name="tint_protein">#E4A09E</color>
     <color name="tint_carbs">#E0BE86</color>
-    <color name="tint_fat">#C0AFD9</color>
     <color name="tint_recovery">#A9B4E8</color>
-    <!-- Dark discs behind tinted icons keep the icon above 4.5:1 -->
     <color name="tint_disc">#26292E</color>
 
-    <!-- Muscle map: a quiet body with a gentle tone shift, steel-blue primary, a lighter
-         cool tint with a light edge and hatching for secondary -->
-    <color name="map_body_top">#363A41</color>
-    <color name="map_body">#2A2D32</color>
-    <color name="map_edge">#3E4248</color>
-    <color name="map_primary">#7FA9CC</color>
-    <color name="map_primary_edge">#B5D3EA</color>
-    <color name="map_secondary">#4A5866</color>
-    <color name="map_secondary_edge">#C4D0DC</color>
-    <!-- Status: icons and short marks only, the meaning is in the words -->
-    <color name="success">#7CC4B0</color>
-    <color name="info">#91B9DA</color>
-    <color name="warning">#E0BE86</color>
     <color name="danger">#F0958A</color>
     <color name="danger_soft">#1FF0958A</color>
-    <color name="on_danger">#3B0E0A</color>
-    <color name="danger_container">#4A1B17</color>
-    <color name="on_danger_container">#FFDAD5</color>
-
-    <!-- Neutral chart bars: the selected bar alone is off-white -->
-    <color name="chart_bar">#4A4E55</color>
 
     <color name="ripple">#1AFFFFFF</color>
     <color name="transparent">#00000000</color>
