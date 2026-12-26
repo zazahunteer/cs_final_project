@@ -68,7 +68,4 @@
     <dimen name="text_caption">13sp</dimen>
     <dimen name="text_overline">13sp</dimen>
     <dimen name="text_nav">12sp</dimen>
-
-    <!-- android:textDirection: 0 is "inherit", so every text finds its own direction. Hebrew has 5, "locale". -->
-    <integer name="text_direction">0</integer>
 </resources>
