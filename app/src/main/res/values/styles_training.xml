@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Styles that only this version has: they replace the custom views of the big version. -->
 <resources>
-    <!-- One tab of the bar at the bottom -->
     <style name="TabItem">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:layout_weight">1</item>
         <item name="android:background">@drawable/bg_tab_item</item>
+        <item name="android:padding">0dp</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
         <item name="android:gravity">center</item>
@@ -26,10 +25,10 @@
         <item name="android:layout_marginTop">3dp</item>
         <item name="android:maxLines">1</item>
         <item name="android:textAppearance">@style/Text.Nav</item>
+        <item name="android:textSize">@dimen/tab_label</item>
         <item name="android:textColor">@color/tab_item</item>
     </style>
 
-    <!-- The place at the bottom of a main screen where the bar lies -->
     <style name="TabBarPlace">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -40,7 +39,6 @@
         <item name="android:paddingBottom">@dimen/space_s</item>
     </style>
 
-    <!-- A row of choices, one of them is selected -->
     <style name="SegmentGroup">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -61,7 +59,6 @@
         <item name="android:textColor">@color/tab_item</item>
     </style>
 
-    <!-- The top bar with a back arrow -->
     <style name="Toolbar.Back">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -69,7 +66,6 @@
         <item name="navigationContentDescription">@string/back</item>
     </style>
 
-    <!-- The parts of a Row: icon, title, value and arrow -->
     <style name="RowIcon">
         <item name="android:layout_width">@dimen/icon_size</item>
         <item name="android:layout_height">@dimen/icon_size</item>
@@ -101,7 +97,6 @@
         <item name="tint">@color/text_muted</item>
     </style>
 
-    <!-- The heading of a part of a screen -->
     <style name="SectionTitle">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -110,7 +105,6 @@
         <item name="android:textAppearance">@style/Text.Section</item>
     </style>
 
-    <!-- Nutrition and Recovery on Today: a card with an icon and two lines -->
     <style name="DailyCell">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>
@@ -119,7 +113,10 @@
         <item name="android:gravity">center_vertical</item>
         <item name="android:minHeight">76dp</item>
         <item name="android:orientation">horizontal</item>
-        <item name="android:padding">@dimen/card_padding_compact</item>
+        <item name="android:paddingStart">@dimen/card_padding_compact</item>
+        <item name="android:paddingTop">@dimen/card_padding_compact</item>
+        <item name="android:paddingEnd">@dimen/space_xs</item>
+        <item name="android:paddingBottom">@dimen/card_padding_compact</item>
     </style>
 
     <style name="DailyIcon">
@@ -133,12 +130,11 @@
     <style name="DailyText">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">@dimen/space_m</item>
+        <item name="android:layout_marginStart">@dimen/space_s</item>
         <item name="android:layout_weight">1</item>
         <item name="android:orientation">vertical</item>
     </style>
 
-    <!-- A big button of the account screen -->
     <style name="AccountTile">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>
@@ -150,7 +146,6 @@
         <item name="android:padding">@dimen/space_m</item>
     </style>
 
-    <!-- The circle with an icon on a screen that has nothing to show -->
     <style name="EmptyIcon">
         <item name="android:layout_width">@dimen/empty_icon</item>
         <item name="android:layout_height">@dimen/empty_icon</item>
@@ -160,7 +155,6 @@
         <item name="tint">@color/volt</item>
     </style>
 
-    <!-- A line of the set sheet: a word on the left, minus, number and plus on the right -->
     <style name="StepperRow">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -177,7 +171,6 @@
         <item name="android:padding">@dimen/space_xs</item>
     </style>
 
-    <!-- A message of the chat with the coach -->
     <style name="Bubble">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>

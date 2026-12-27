@@ -8,7 +8,7 @@
     <string name="create_account">Create account</string>
     <string name="password_too_short">The password must have 6 characters or more</string>
 
-    <string name="no_plan">No plan yet. Check the internet or open Settings.</string>
+    <string name="no_plan">No plan yet. Check the internet or open Program.</string>
 
     <string name="setup_title">Your training</string>
     <string name="goal_strength">Strength</string>
@@ -52,7 +52,7 @@
     <string name="reminders">Training reminders</string>
     <string name="reminder_time">Reminder time on training days (24 hours)</string>
     <string name="hour">Hour, 0-23</string>
-    <string name="minute">Minute, 0-59</string>
+    <string name="minute">Min, 0-59</string>
     <string name="wrong_time">Check the time. Hour: 0 to 23. Minute: 0 to 59.</string>
     <string name="reminder_title">Training day</string>
     <string name="reminder_text">Your workout is waiting for you.</string>
