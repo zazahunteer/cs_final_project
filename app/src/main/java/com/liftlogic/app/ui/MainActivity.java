@@ -85,12 +85,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showProfile(UserProfile profile) {
+        if (profile != null) {
+            binding.header.tvInitial.setText(profile.getName().substring(0, 1).toUpperCase());
+        }
         // The profile is null when nothing is saved in the database yet.
         if (profile == null || profile.getTrainingDays().isEmpty()) {
             startActivity(new Intent(this, SetupActivity.class));
             return;
         }
-        binding.header.tvInitial.setText(profile.getName().substring(0, 1).toUpperCase());
         // Android forgets alarms after a restart, so the alarm is set here again.
         ReminderScheduler.saveDays(this, profile.getTrainingDays());
     }
