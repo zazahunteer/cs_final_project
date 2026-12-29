@@ -24,13 +24,8 @@ import com.liftlogic.app.model.Workout;
 
 import java.util.ArrayList;
 
-/**
- * Shows the sets of one finished workout. A tap on a set lets the user correct it.
- *
- */
 public class WorkoutDetailsActivity extends AppCompatActivity {
 
-    /** The key of the workout in Firebase. */
     public static final String EXTRA_KEY = "key";
 
     private ActivityWorkoutDetailsBinding binding;
@@ -39,9 +34,6 @@ public class WorkoutDetailsActivity extends AppCompatActivity {
     private ExerciseCatalog catalog = new ExerciseCatalog();
     private ArrayList<SetEntry> sets = new ArrayList<>();
     private SetAdapter adapter;
-    /** The place of the chosen set in the list. */
-    private int selectedPosition;
-    /** The open sheet with the weight and the reps. */
     private SetSheet sheet;
 
     @Override
@@ -57,7 +49,10 @@ public class WorkoutDetailsActivity extends AppCompatActivity {
         workoutRef = FirebaseDatabase.getInstance().getReference("users").child(uid)
                 .child("workouts").child(key);
         readWorkout();
+        setClicks();
+    }
 
+    private void setClicks() {
         binding.lvSets.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
@@ -77,7 +72,6 @@ public class WorkoutDetailsActivity extends AppCompatActivity {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 Workout workout = snapshot.getValue(Workout.class);
-                // The workout is null if it was deleted on another phone.
                 if (workout == null) {
                     finish();
                     return;
@@ -96,31 +90,27 @@ public class WorkoutDetailsActivity extends AppCompatActivity {
         workoutRef.addValueEventListener(workoutListener);
     }
 
-    /** Opens the sheet with the old numbers of this set. */
     private void selectSet(int position) {
         SetEntry set = sets.get(position);
         Exercise exercise = catalog.findById(set.getExerciseId());
         if (exercise == null) {
             return;
         }
-        selectedPosition = position;
         sheet = new SetSheet(this, exercise, set, new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                saveChanges();
+                saveChanges(position);
             }
         });
         sheet.show(set.toString());
     }
 
-    private void saveChanges() {
+    private void saveChanges(int position) {
         SetEntry newSet = sheet.readSet();
-        if (newSet == null) {
-            return;
+        if (newSet != null) {
+            workoutRef.child("sets").child(String.valueOf(position)).setValue(newSet);
+            Toast.makeText(this, R.string.set_changed, Toast.LENGTH_SHORT).show();
         }
-        sheet.close();
-        workoutRef.child("sets").child(String.valueOf(selectedPosition)).setValue(newSet);
-        Toast.makeText(this, R.string.set_changed, Toast.LENGTH_SHORT).show();
     }
 
     @Override

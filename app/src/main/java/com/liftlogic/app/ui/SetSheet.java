@@ -12,18 +12,12 @@ import com.liftlogic.app.logic.ProgressionEngine;
 import com.liftlogic.app.model.Exercise;
 import com.liftlogic.app.model.SetEntry;
 
-/**
- * The sheet at the bottom of the screen where the user types the weight and the reps
- * of one set. WorkoutActivity opens it for a new set, WorkoutDetailsActivity for an old one.
- *
- */
 public class SetSheet implements View.OnClickListener {
 
     private Exercise exercise;
     private SheetSetBinding binding;
     private BottomSheetDialog dialog;
 
-    /** The fields start with the numbers of the set "start". The listener works for the Save button. */
     public SetSheet(Context context, Exercise exercise, SetEntry start, View.OnClickListener saveListener) {
         this.exercise = exercise;
         binding = SheetSetBinding.inflate(LayoutInflater.from(context));
@@ -34,7 +28,6 @@ public class SetSheet implements View.OnClickListener {
         binding.etWeight.setText(String.valueOf(start.getWeight()));
         binding.etReps.setText(String.valueOf(start.getReps()));
         if (!exercise.isWeighted()) {
-            // The weight stays 0 in the hidden field.
             binding.weightRow.setVisibility(View.GONE);
         } else if (start.getWeight() == 0) {
             binding.etWeight.setText("");
@@ -52,22 +45,18 @@ public class SetSheet implements View.OnClickListener {
         dialog.show();
     }
 
-    public void close() {
-        dialog.dismiss();
-    }
-
-    /** Returns the set from the fields. If a number is wrong, shows an error and returns null. */
     public SetEntry readSet() {
         String weightText = binding.etWeight.getText().toString().trim();
         String repsText = binding.etReps.getText().toString().trim();
         SetEntry set = exercise.makeSet(weightText, repsText);
         if (set == null) {
             binding.tvError.setVisibility(View.VISIBLE);
+        } else {
+            dialog.dismiss();
         }
         return set;
     }
 
-    /** One listener for the four buttons with minus and plus. */
     @Override
     public void onClick(View button) {
         int id = button.getId();
@@ -82,16 +71,25 @@ public class SetSheet implements View.OnClickListener {
         }
     }
 
-    /** The weight stays between 0 and the biggest allowed weight. */
     private void changeWeight(double step) {
         double weight = readNumber(binding.etWeight) + step;
-        weight = Math.max(0, Math.min(weight, SetEntry.MAX_WEIGHT));
+        if (weight < 0) {
+            weight = 0;
+        }
+        if (weight > SetEntry.MAX_WEIGHT) {
+            weight = SetEntry.MAX_WEIGHT;
+        }
         binding.etWeight.setText(String.valueOf(weight));
     }
 
     private void changeReps(int step) {
         int reps = (int) readNumber(binding.etReps) + step;
-        reps = Math.max(1, Math.min(reps, SetEntry.MAX_REPS));
+        if (reps < 1) {
+            reps = 1;
+        }
+        if (reps > SetEntry.MAX_REPS) {
+            reps = SetEntry.MAX_REPS;
+        }
         binding.etReps.setText(String.valueOf(reps));
     }
 
@@ -99,7 +97,6 @@ public class SetSheet implements View.OnClickListener {
         try {
             return Double.parseDouble(field.getText().toString());
         } catch (NumberFormatException error) {
-            // The field is empty or has only a dot.
             return 0;
         }
     }

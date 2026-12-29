@@ -20,26 +20,19 @@ import com.liftlogic.app.ui.DesignOnlyListener;
 
 import java.util.ArrayList;
 
-/**
- * Shows the exercises of a workout as cards in a ListView: the target,
- * the sets that are already done and the button for the next set.
- *
- */
 public class PlannedExerciseAdapter extends ArrayAdapter<PlannedExercise> {
 
     private ExerciseCatalog catalog = new ExerciseCatalog();
-    private ArrayList<SetEntry> sets;
+    private Workout workout;
     private ArrayList<Workout> history;
     private View.OnClickListener logListener;
-    /** The place of the exercise that the user does now. */
     private int current = 0;
 
-    /** The listener gets the button "Log set". Its tag is the place of the exercise in the list. */
     public PlannedExerciseAdapter(Context context, ArrayList<PlannedExercise> exercises,
-                                  ArrayList<SetEntry> sets, ArrayList<Workout> history,
+                                  Workout workout, ArrayList<Workout> history,
                                   View.OnClickListener logListener) {
         super(context, 0, exercises);
-        this.sets = sets;
+        this.workout = workout;
         this.history = history;
         this.logListener = logListener;
     }
@@ -73,22 +66,18 @@ public class PlannedExerciseAdapter extends ArrayAdapter<PlannedExercise> {
         return binding.getRoot();
     }
 
-    /** Adds a row for every set of this exercise. Returns how many there are. */
     private int showSets(ItemPlannedExerciseBinding binding, String exerciseId) {
         int number = 0;
-        for (SetEntry set : sets) {
-            if (set.getExerciseId().equals(exerciseId)) {
-                number++;
-                ItemSetBinding row = ItemSetBinding.inflate(
-                        LayoutInflater.from(getContext()), binding.setRows, true);
-                row.tvNumber.setText(String.valueOf(number));
-                row.tvResult.setText(set.toString());
-            }
+        for (SetEntry set : workout.findSets(exerciseId)) {
+            number++;
+            ItemSetBinding row = ItemSetBinding.inflate(
+                    LayoutInflater.from(getContext()), binding.setRows, true);
+            row.tvNumber.setText(String.valueOf(number));
+            row.tvResult.setText(set.toString());
         }
         return number;
     }
 
-    /** The current exercise has a light border and a light button, the others have a dark button. */
     private void showLogButton(ItemPlannedExerciseBinding binding, int position, int setNumber) {
         Button button = binding.btnLogOther;
         if (position == current) {
@@ -101,7 +90,6 @@ public class PlannedExerciseAdapter extends ArrayAdapter<PlannedExercise> {
         button.setOnClickListener(logListener);
     }
 
-    /** Weight 0 means that there is no history yet, so the user picks the weight. */
     public static String makeTargetText(Context context, Exercise exercise, SetEntry target) {
         if (exercise.isWeighted() && target.getWeight() == 0) {
             return context.getString(R.string.target_first_time, target.getReps());
