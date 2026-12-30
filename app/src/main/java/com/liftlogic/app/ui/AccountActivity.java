@@ -22,11 +22,6 @@ import com.liftlogic.app.model.UserProfile;
 
 import java.util.ArrayList;
 
-/**
- * Shows the profile and the time of the reminder. From here the user opens
- * the settings and the history, and signs out.
- *
- */
 public class AccountActivity extends AppCompatActivity {
 
     private ActivityAccountBinding binding;
@@ -48,7 +43,6 @@ public class AccountActivity extends AppCompatActivity {
         setSetupButtons();
     }
 
-    /** Runs also after SetupActivity, so a new reminder time is shown at once. */
     @Override
     protected void onStart() {
         super.onStart();
@@ -77,7 +71,7 @@ public class AccountActivity extends AppCompatActivity {
     }
 
     private void showProfile(UserProfile profile) {
-        binding.tvInitial.setText(profile.getName().substring(0, 1).toUpperCase());
+        binding.tvInitial.setText(profile.makeInitial());
         binding.tvName.setText(profile.getName());
         binding.tvGoal.setText(profile.getGoal());
         binding.tvDays.setText(String.valueOf(profile.getTrainingDays().size()));
@@ -105,7 +99,6 @@ public class AccountActivity extends AppCompatActivity {
         binding.btnRecords.setOnClickListener(new DesignOnlyListener());
     }
 
-    /** The goal, the days and the reminder are all changed in SetupActivity: one listener for four buttons. */
     private void setSetupButtons() {
         View.OnClickListener openSetup = new View.OnClickListener() {
             @Override
@@ -120,13 +113,10 @@ public class AccountActivity extends AppCompatActivity {
     }
 
     private void logout() {
-        // Stop listening first: after signOut the database does not let us read.
         profileRef.removeEventListener(profileListener);
-        // An empty list of days turns the reminders off.
         ReminderScheduler.saveDays(this, new ArrayList<>());
         FirebaseAuth.getInstance().signOut();
         Intent intent = new Intent(this, LoginActivity.class);
-        // Closes all the open screens, so Back does not return to the account.
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
     }

@@ -9,7 +9,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
-import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
@@ -20,14 +19,8 @@ import com.liftlogic.app.model.UserProfile;
 
 import java.util.ArrayList;
 
-/**
- * Creates a new user and saves the name in users/{uid}/profile.
- * After that it closes, and LoginActivity opens the main screen.
- *
- */
 public class RegisterActivity extends AppCompatActivity {
 
-    /** Firebase does not accept a shorter password. */
     private static final int MIN_PASSWORD = 6;
 
     private ActivityRegisterBinding binding;
@@ -58,9 +51,9 @@ public class RegisterActivity extends AppCompatActivity {
         String name = binding.etName.getText().toString().trim();
         String email = binding.etEmail.getText().toString().trim();
         String password = binding.etPassword.getText().toString();
-        showEmptyError(binding.tilName, name);
-        showEmptyError(binding.tilEmail, email);
-        showEmptyError(binding.tilPassword, password);
+        LoginActivity.showEmptyError(binding.tilName, name);
+        LoginActivity.showEmptyError(binding.tilEmail, email);
+        LoginActivity.showEmptyError(binding.tilPassword, password);
         if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
             return;
         }
@@ -69,15 +62,6 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
         register(name, email, password);
-    }
-
-    /** Writes an error under an empty field. Null removes the old error. */
-    private void showEmptyError(TextInputLayout layout, String text) {
-        if (text.isEmpty()) {
-            layout.setError(getString(R.string.field_empty));
-        } else {
-            layout.setError(null);
-        }
     }
 
     private void register(String name, String email, String password) {
@@ -98,7 +82,6 @@ public class RegisterActivity extends AppCompatActivity {
                 });
     }
 
-    /** The goal and the training days are chosen later, so the list of days is empty. */
     private void saveProfile(String name) {
         UserProfile profile = new UserProfile(name, UserProfile.GOAL_FITNESS, new ArrayList<>());
         String uid = auth.getCurrentUser().getUid();

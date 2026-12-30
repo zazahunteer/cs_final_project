@@ -26,20 +26,15 @@ import com.liftlogic.app.model.Workout;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.Locale;
 
-/**
- * The tab Today: the next workout of the plan and the days of this week.
- * This screen stays open below all the other screens.
- *
- */
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
     private DatabaseReference userRef;
     private ValueEventListener userListener;
     private ArrayList<DayPlan> plan = new ArrayList<>();
-    /** The place of the next workout in the plan, 0 is the first day. */
     private int nextDay = 0;
 
     @Override
@@ -56,12 +51,11 @@ public class MainActivity extends AppCompatActivity {
         setButtons();
     }
 
-    /** Runs every time the screen comes back, so the date is right also on the next day. */
     @Override
     protected void onStart() {
         super.onStart();
         SimpleDateFormat dateFormat = new SimpleDateFormat("EEEE, d MMMM", Locale.US);
-        binding.header.tvScreenTitle.setText(dateFormat.format(Calendar.getInstance().getTime()));
+        binding.header.tvScreenTitle.setText(dateFormat.format(new Date()));
         showWeek();
     }
 
@@ -75,7 +69,6 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                // After Sign out the database stops this listener. That is not an error.
                 if (FirebaseAuth.getInstance().getCurrentUser() != null) {
                     Toast.makeText(MainActivity.this, error.getMessage(), Toast.LENGTH_SHORT).show();
                 }
@@ -86,15 +79,14 @@ public class MainActivity extends AppCompatActivity {
 
     private void showProfile(UserProfile profile) {
         if (profile != null) {
-            binding.header.tvInitial.setText(profile.getName().substring(0, 1).toUpperCase());
+            binding.header.tvInitial.setText(profile.makeInitial());
         }
-        // The profile is null when nothing is saved in the database yet.
-        if (profile == null || profile.getTrainingDays().isEmpty()) {
+        boolean hasDays = profile != null && !profile.getTrainingDays().isEmpty();
+        if (hasDays) {
+            ReminderScheduler.saveDays(this, profile.getTrainingDays());
+        } else if (!isFinishing()) {
             startActivity(new Intent(this, SetupActivity.class));
-            return;
         }
-        // Android forgets alarms after a restart, so the alarm is set here again.
-        ReminderScheduler.saveDays(this, profile.getTrainingDays());
     }
 
     private void showPlan(DataSnapshot userSnapshot) {
@@ -115,11 +107,9 @@ public class MainActivity extends AppCompatActivity {
         binding.btnStart.setText(R.string.start_workout);
     }
 
-    /** The next day is the one after the last finished workout. After the last day comes the first. */
     private int findNextDay(DataSnapshot workoutsSnapshot) {
         String lastTitle = "";
         for (DataSnapshot child : workoutsSnapshot.getChildren()) {
-            // push() makes keys in the order of time, so the last child is the newest workout.
             lastTitle = child.getValue(Workout.class).getTitle();
         }
         for (int i = 0; i < plan.size(); i++) {
@@ -130,7 +120,6 @@ public class MainActivity extends AppCompatActivity {
         return 0;
     }
 
-    /** Shows the seven days of this week. Today has a ring around the number. */
     private void showWeek() {
         String[] letters = {"S", "M", "T", "W", "T", "F", "S"};
         Calendar day = Calendar.getInstance();

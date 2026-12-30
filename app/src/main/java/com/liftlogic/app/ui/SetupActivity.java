@@ -26,17 +26,11 @@ import com.liftlogic.app.model.UserProfile;
 
 import java.util.ArrayList;
 
-/**
- * The user chooses a name, a goal, training days and the time of the reminder.
- * Save writes the profile and a new plan to Firebase, and the time to the phone.
- *
- */
 public class SetupActivity extends AppCompatActivity {
 
     private ActivitySetupBinding binding;
     private DatabaseReference userRef;
     private ValueEventListener profileListener;
-    /** The place in the array plus 1 is the number of the day: 1 is Sunday. */
     private Chip[] dayChips;
     private SharedPreferences prefs;
 
@@ -75,7 +69,6 @@ public class SetupActivity extends AppCompatActivity {
         });
     }
 
-    /** Since Android 13 the user must allow notifications while the app is running. */
     private void askNotificationPermission() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             return;
@@ -106,7 +99,6 @@ public class SetupActivity extends AppCompatActivity {
 
     private void showProfile(UserProfile profile) {
         binding.etName.setText(profile.getName());
-        // A new user has no days yet. The goal is not chosen yet either.
         if (profile.getTrainingDays().isEmpty()) {
             return;
         }
@@ -125,11 +117,10 @@ public class SetupActivity extends AppCompatActivity {
     private void checkFields() {
         String name = binding.etName.getText().toString().trim();
         ArrayList<Integer> days = getChosenDays();
+        LoginActivity.showEmptyError(binding.tilName, name);
         if (name.isEmpty()) {
-            binding.tilName.setError(getString(R.string.field_empty));
             return;
         }
-        binding.tilName.setError(null);
         if (days.isEmpty()) {
             Toast.makeText(this, R.string.choose_a_day, Toast.LENGTH_SHORT).show();
             return;
@@ -141,7 +132,6 @@ public class SetupActivity extends AppCompatActivity {
         save(new UserProfile(name, getChosenGoal(), days));
     }
 
-    /** Saves the reminder time on the phone. Returns false if the time is wrong. */
     private boolean saveTime() {
         String hourText = binding.etHour.getText().toString().trim();
         String minuteText = binding.etMinute.getText().toString().trim();
@@ -181,10 +171,8 @@ public class SetupActivity extends AppCompatActivity {
     }
 
     private void save(UserProfile profile) {
-        PlanGenerator generator = new PlanGenerator();
-        // The profile goes first: MainActivity opens this screen when it sees no days.
         userRef.child("profile").setValue(profile);
-        userRef.child("plan").setValue(generator.generate(profile));
+        userRef.child("plan").setValue(new PlanGenerator().generate(profile));
         ReminderScheduler.saveDays(this, profile.getTrainingDays());
         finish();
     }

@@ -27,19 +27,12 @@ import com.liftlogic.app.model.Workout;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Date;
 import java.util.Locale;
 
-/**
- * The tab Progress. The user taps an exercise and sees a chart of the best result
- * in every workout.
- *
- */
 public class ProgressActivity extends AppCompatActivity {
 
     private ActivityProgressBinding binding;
-    /** The card with the chart. It is inside the ListView, so it scrolls together with it. */
     private ViewProgressTopBinding top;
     private DatabaseReference workoutsRef;
     private ValueEventListener workoutsListener;
@@ -65,7 +58,6 @@ public class ProgressActivity extends AppCompatActivity {
     private void showList() {
         top = ViewProgressTopBinding.inflate(getLayoutInflater(), binding.lvExercises, false);
         binding.lvExercises.addHeaderView(top.getRoot(), null, false);
-        // Only this screen needs such rows, so the adapter is an anonymous class.
         binding.lvExercises.setAdapter(new ArrayAdapter<Exercise>(this, 0, exercises) {
             @Override
             public View getView(int position, View convertView, ViewGroup parent) {
@@ -75,10 +67,8 @@ public class ProgressActivity extends AppCompatActivity {
         binding.lvExercises.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                // The header is row 0 of the list, so the first exercise is row 1.
-                selected = exercises.get(position - binding.lvExercises.getHeaderViewsCount());
+                selected = exercises.get(position - 1);
                 showChart();
-                // Back to the top, where the chart is.
                 binding.lvExercises.setSelection(0);
             }
         });
@@ -94,7 +84,6 @@ public class ProgressActivity extends AppCompatActivity {
         return row.getRoot();
     }
 
-    /** The chart shows the strength for all the time. The other choices are only design. */
     private void setSegments() {
         binding.segmentStrength.setSelected(true);
         binding.periodAll.setSelected(true);
@@ -130,7 +119,6 @@ public class ProgressActivity extends AppCompatActivity {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd.MM.yy", Locale.US);
         String id = selected.getId();
         for (Workout workout : workouts) {
-            // Workouts without this exercise are not in the chart.
             if (!workout.findSets(id).isEmpty()) {
                 results.add(findResult(workout));
                 dates.add(dateFormat.format(new Date(workout.getDate())));
@@ -141,7 +129,6 @@ public class ProgressActivity extends AppCompatActivity {
         top.chart.setData(results, dates);
     }
 
-    /** A bodyweight exercise has no weight, so its result is the reps. */
     private double findResult(Workout workout) {
         if (selected.isWeighted()) {
             return workout.findBestWeight(selected.getId());
@@ -149,19 +136,22 @@ public class ProgressActivity extends AppCompatActivity {
         return workout.findBestReps(selected.getId());
     }
 
-    /** Writes the biggest result above the chart. */
     private void showBest(ArrayList<Double> results) {
+        double best = 0;
+        for (double result : results) {
+            if (result > best) {
+                best = result;
+            }
+        }
         if (selected.isWeighted()) {
             top.tvCaption.setText(R.string.best_weight_ever);
+            top.tvBest.setText(getString(R.string.value_kg, String.valueOf(best)));
         } else {
             top.tvCaption.setText(R.string.best_reps_ever);
+            top.tvBest.setText(getString(R.string.value_reps, (int) best));
         }
         if (results.isEmpty()) {
             top.tvBest.setText(R.string.no_value);
-        } else if (selected.isWeighted()) {
-            top.tvBest.setText(getString(R.string.value_kg, String.valueOf(Collections.max(results))));
-        } else {
-            top.tvBest.setText(getString(R.string.value_reps, Collections.max(results).intValue()));
         }
     }
 

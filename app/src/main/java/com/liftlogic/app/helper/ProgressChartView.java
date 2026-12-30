@@ -12,26 +12,19 @@ import androidx.core.content.res.ResourcesCompat;
 import com.liftlogic.app.R;
 
 import java.util.ArrayList;
-import java.util.Collections;
 
-/**
- * Our own View: a line chart of the best result in every workout.
- * The old workouts are on the left, the new ones are on the right.
- *
- */
 public class ProgressChartView extends View {
 
     private ArrayList<Double> results = new ArrayList<>();
     private ArrayList<String> dates = new ArrayList<>();
+    private double max;
+    private double min;
     private Paint linePaint;
     private Paint gridPaint;
     private Paint textPaint;
-    /** How many pixels are in one dp on this phone. */
     private float density;
-    /** Free space around the line, the text is drawn there. */
     private float space;
 
-    /** Android calls this constructor when it reads the XML layout. */
     public ProgressChartView(Context context, AttributeSet attrs) {
         super(context, attrs);
         density = getResources().getDisplayMetrics().density;
@@ -49,16 +42,23 @@ public class ProgressChartView extends View {
         textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         textPaint.setColor(context.getColor(R.color.text_secondary));
         textPaint.setTypeface(ResourcesCompat.getFont(context, R.font.geist_regular));
-        // sp and not dp: the text grows with the font size of the phone.
         textPaint.setTextSize(TypedValue.applyDimension(
                 TypedValue.COMPLEX_UNIT_SP, 12, getResources().getDisplayMetrics()));
     }
 
-    /** Every result has its date at the same place in the other list. */
     public void setData(ArrayList<Double> results, ArrayList<String> dates) {
         this.results = results;
         this.dates = dates;
-        // Asks Android to call onDraw again.
+        max = 0;
+        min = Double.MAX_VALUE;
+        for (double result : results) {
+            if (result > max) {
+                max = result;
+            }
+            if (result < min) {
+                min = result;
+            }
+        }
         invalidate();
     }
 
@@ -81,7 +81,6 @@ public class ProgressChartView extends View {
         drawLabels(canvas);
     }
 
-    /** Three thin lines: at the biggest result, in the middle and at the smallest result. */
     private void drawGrid(Canvas canvas) {
         float height = getHeight() - 2 * space;
         for (int i = 0; i < 3; i++) {
@@ -90,10 +89,7 @@ public class ProgressChartView extends View {
         }
     }
 
-    /** Writes the biggest and the smallest result on the left, and two dates below. */
     private void drawLabels(Canvas canvas) {
-        double max = Collections.max(results);
-        double min = Collections.min(results);
         canvas.drawText(String.valueOf(max), 0, findY(max), textPaint);
         canvas.drawText(String.valueOf(min), 0, findY(min), textPaint);
 
@@ -105,7 +101,6 @@ public class ProgressChartView extends View {
         }
     }
 
-    /** The points stand at equal distances from left to right. */
     private float findX(int position) {
         if (results.size() == 1) {
             return space;
@@ -114,11 +109,7 @@ public class ProgressChartView extends View {
         return space + width * position / (results.size() - 1);
     }
 
-    /** The biggest result is at the top. On the screen y grows down, so we subtract. */
     private float findY(double result) {
-        double max = Collections.max(results);
-        double min = Collections.min(results);
-        // All the results are equal: a flat line in the middle, without dividing by 0.
         if (max == min) {
             return getHeight() / 2f;
         }

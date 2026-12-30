@@ -24,15 +24,9 @@ import com.liftlogic.app.model.UserProfile;
 
 import java.util.ArrayList;
 
-/**
- * The tab Plan: all the training days. A tap on a day opens its exercises,
- * and the button inside starts this workout.
- *
- */
 public class PlanActivity extends AppCompatActivity {
 
     private ActivityPlanBinding binding;
-    /** The part above the days. It is inside the ListView, so it scrolls together with it. */
     private ViewPlanTopBinding top;
     private DatabaseReference userRef;
     private ValueEventListener userListener;
@@ -61,8 +55,7 @@ public class PlanActivity extends AppCompatActivity {
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
         userRef = FirebaseDatabase.getInstance().getReference("users").child(uid);
         readUser();
-        setDayClick();
-        setButtons();
+        setClicks();
     }
 
     private void readUser() {
@@ -71,7 +64,7 @@ public class PlanActivity extends AppCompatActivity {
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 UserProfile profile = snapshot.child("profile").getValue(UserProfile.class);
                 if (profile != null) {
-                    binding.header.tvInitial.setText(profile.getName().substring(0, 1).toUpperCase());
+                    binding.header.tvInitial.setText(profile.makeInitial());
                     top.tvGoal.setText(profile.getGoal());
                 }
                 showPlan(snapshot.child("plan"));
@@ -79,7 +72,6 @@ public class PlanActivity extends AppCompatActivity {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                // After Sign out the database stops this listener. That is not an error.
                 if (FirebaseAuth.getInstance().getCurrentUser() != null) {
                     Toast.makeText(PlanActivity.this, error.getMessage(), Toast.LENGTH_SHORT).show();
                 }
@@ -101,17 +93,13 @@ public class PlanActivity extends AppCompatActivity {
         }
     }
 
-    private void setDayClick() {
+    private void setClicks() {
         binding.lvDays.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                // The header is row 0 of the list, so the first day is row 1.
-                adapter.toggle(position - binding.lvDays.getHeaderViewsCount());
+                adapter.toggle(position - 1);
             }
         });
-    }
-
-    private void setButtons() {
         binding.header.btnAccount.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

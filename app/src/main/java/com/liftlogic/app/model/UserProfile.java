@@ -2,11 +2,6 @@ package com.liftlogic.app.model;
 
 import java.util.ArrayList;
 
-/**
- * The user: name, goal and training days.
- * Days are numbers like in the Calendar class: 1 is Sunday, 7 is Saturday.
- *
- */
 public class UserProfile {
 
     public static final String GOAL_STRENGTH = "Strength";
@@ -17,7 +12,6 @@ public class UserProfile {
     private String goal;
     private ArrayList<Integer> trainingDays = new ArrayList<>();
 
-    /** Firebase needs an empty constructor. */
     public UserProfile() {
     }
 
@@ -38,6 +32,10 @@ public class UserProfile {
         this.name = name.trim();
     }
 
+    public String makeInitial() {
+        return name.substring(0, 1).toUpperCase();
+    }
+
     public String getGoal() {
         return goal;
     }
@@ -54,7 +52,6 @@ public class UserProfile {
         return trainingDays;
     }
 
-    /** Keeps only real days from 1 to 7, each day one time. */
     public void setTrainingDays(ArrayList<Integer> trainingDays) {
         this.trainingDays = new ArrayList<>();
         if (trainingDays == null) {
