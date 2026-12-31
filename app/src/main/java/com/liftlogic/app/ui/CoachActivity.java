@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.common.util.concurrent.FutureCallback;
 import com.google.firebase.ai.type.GenerateContentResponse;
+import com.google.firebase.ai.type.QuotaExceededException;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -20,12 +21,9 @@ import com.liftlogic.app.databinding.ActivityCoachBinding;
 import com.liftlogic.app.helper.AiCoach;
 import com.liftlogic.app.model.Workout;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
-/**
- * The tab Coach. The user writes a question and sees the answer of the AI coach.
- *
- */
 public class CoachActivity extends AppCompatActivity {
 
     private ActivityCoachBinding binding;
@@ -90,8 +88,7 @@ public class CoachActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(@NonNull Throwable error) {
-                showAnswer(getString(R.string.coach_error, error.getMessage()));
-                // The question returns to the field, so the user can send it again.
+                showAnswer(findErrorText(error));
                 if (binding.etQuestion.getText().toString().isEmpty()) {
                     binding.etQuestion.setText(question);
                 }
@@ -99,7 +96,20 @@ public class CoachActivity extends AppCompatActivity {
         });
     }
 
-    /** The question moves from the field to its bubble, and the old answer disappears. */
+    private String findErrorText(Throwable error) {
+        String message = String.valueOf(error.getMessage());
+        if (error.getCause() instanceof IOException) {
+            return getString(R.string.coach_no_internet);
+        }
+        if (error instanceof QuotaExceededException) {
+            return getString(R.string.coach_limit);
+        }
+        if (message.contains("App Check")) {
+            return getString(R.string.coach_app_check);
+        }
+        return getString(R.string.coach_error, message);
+    }
+
     private void showWaiting(String question) {
         binding.tvQuestion.setText(question);
         binding.tvQuestion.setVisibility(View.VISIBLE);

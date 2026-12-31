@@ -9,12 +9,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.liftlogic.app.databinding.ActivitySplashBinding;
+import com.liftlogic.app.helper.AiCoach;
 
-/**
- * The first screen: shows the name of the app for a moment.
- * Then it opens MainActivity if the user is logged in, or LoginActivity if not.
- *
- */
 public class SplashActivity extends AppCompatActivity {
 
     private static final long SHOW_TIME = 700;
@@ -25,6 +21,7 @@ public class SplashActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(ActivitySplashBinding.inflate(getLayoutInflater()).getRoot());
+        AiCoach.startAppCheck();
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -42,7 +39,6 @@ public class SplashActivity extends AppCompatActivity {
         finish();
     }
 
-    /** If the user leaves before the time is over, nothing must open. */
     @Override
     protected void onDestroy() {
         super.onDestroy();
